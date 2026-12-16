@@ -67,11 +67,14 @@
   .rateCard {
     background-color: var(--guruji-card-bg);
     border: 1px solid var(--guruji-border-color);
-    border-radius: 8px;
-    padding: 20px;
-    margin: 25px var(--guruji-container-padding); /* Margin top/bottom and left/right */
+    border-radius: 10px;
+    padding: 24px 20px;
+    margin: 25px auto;
+    max-width: 520px;
+    width: calc(100% - 28px);
+    box-sizing: border-box;
     color: var(--guruji-card-text);
-    box-shadow: 0 2px 5px rgba(255, 193, 7, 0.15); /* Subtle yellow glow */
+    box-shadow: 0 4px 14px rgba(255, 193, 7, 0.18);
     text-align: center;
   }
   

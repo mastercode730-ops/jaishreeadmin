@@ -385,44 +385,42 @@
 
 .footerTab {
   display: flex;
-  /* Use space-between for more control with absolute center */
   justify-content: space-between;
-  align-items: center; /* Vertically center the side buttons */
-  height: 100%; /* Fill the container height */
-  max-width: 500px; /* Max width for larger screens */
-  margin: 0 auto; /* Center the buttons */
-  position: relative; /* Needed for absolute positioning of center button */
-  padding: 0 var(--container-padding); /* Padding left/right */
+  align-items: center;
+  height: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+  padding: 0 12px;
+  box-sizing: border-box;
 }
 .footerTabs {
   display: flex;
-  /* Use space-between for more control with absolute center */
-  justify-content: space-between;
-  align-items: center; /* Vertically center the side buttons */
-  height: 100%; /* Fill the container height */
-  max-width: 500px; /* Max width for larger screens */
-  margin: 0; /* Center the buttons */
-  position: relative; /* Needed for absolute positioning of center button */
-  padding: 0 var(--container-padding); /* Padding left/right */
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+  width: 40%;
+  margin: 0;
+  position: relative;
+  padding: 0;
+  gap: 8px;
 }
 
 .footerBtnContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; /* Center content vertically */
+  justify-content: center;
   text-decoration: none;
-  color: var(--footer-label-color); /* White text */
-  padding: 5px; /* Minimal padding */
+  color: var(--footer-label-color);
+  padding: 5px 8px;
   cursor: pointer;
-  /* Let the center button dictate the space, side buttons take remaining */
-  /* flex-grow: 1; */ /* Remove flex-grow */
-  flex-basis: 20%; /* Give side buttons a base width */
-  max-width: 65px; /* Max width for side buttons */
+  flex: 1;
+  max-width: 80px;
   text-align: center;
-  margin: 0 20px 0 0;
-  height: 100%; /* Fill the height */
-  transition: opacity 0.2s ease;
+  margin: 0;
+  height: 100%;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
 .footerBtnContainer:active {
@@ -469,10 +467,11 @@
   align-items: center;
   width: 100%;
   height: 100%;
-  background-color: var(--center-button-bg-color); /* Yellow */
-  border-radius: 50%; /* Make it circular */
-  transform: translateY(-10px);
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4); /* More distinct shadow */
+  background-color: var(--center-button-bg-color);
+  border-radius: 50%;
+  border: 3px solid #000000;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.35);
 }
 
 .centerIcon {

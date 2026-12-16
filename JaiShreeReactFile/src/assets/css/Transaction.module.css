@@ -69,10 +69,19 @@
   
   /* --- History List --- */
   .historyList {
-      padding: 15px var(--guruji-container-padding);
-      display: flex;
-      flex-direction: column;
-      gap: 12px; /* Space between history items */
+      padding: 16px 14px;
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      box-sizing: border-box;
+  }
+  @media (min-width: 720px) {
+    .historyList {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
   }
   
   /* --- MarketTable Card Styles --- */
@@ -166,9 +175,11 @@
   
   /* --- Pagination --- */
   .pagination {
-    padding: 15px var(--guruji-container-padding);
-    margin-top: 10px;
-    border-top: 1px solid var(--guruji-border-color); /* Separator line */
+    padding: 15px 14px;
+    max-width: 960px;
+    margin: 10px auto 0;
+    border-top: 1px solid var(--guruji-border-color);
+    box-sizing: border-box;
   }
   
   .pageBox {

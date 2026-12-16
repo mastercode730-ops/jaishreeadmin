@@ -70,8 +70,11 @@
   
   /* --- Table Wrapper --- */
   .tableWrapper {
-      padding: 15px var(--guruji-container-padding);
-      overflow-x: auto; /* Allow horizontal scroll if needed */
+      padding: 16px 14px;
+      max-width: 780px;
+      margin: 0 auto;
+      overflow-x: auto;
+      box-sizing: border-box;
   }
   
   /* --- Chart Table --- */

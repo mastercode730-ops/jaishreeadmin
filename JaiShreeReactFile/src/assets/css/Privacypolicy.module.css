@@ -67,8 +67,11 @@
   
   /* --- Content Area --- */
   .contentArea {
-      padding: 25px var(--guruji-container-padding);
-      text-align: center; /* Center align content */
+      padding: 28px 16px;
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+      box-sizing: border-box;
   }
   
   .infoHeading {

@@ -42,9 +42,11 @@
       justify-content: space-around;
       background-color: var(--guruji-tab-bg);
       padding: 5px;
-      margin: 0 var(--guruji-container-padding) 15px; /* Add margin */
+      margin: 12px auto 15px;
+      max-width: 900px;
       border-radius: 6px;
       border: 1px solid var(--guruji-border-color);
+      box-sizing: border-box;
   }
   
   .gameLink {
@@ -74,11 +76,13 @@
   
   /* --- Input Area --- */
   .inputArea {
-      padding: 15px var(--guruji-container-padding);
-      background-color: var(--guruji-tab-bg); /* Dark background */
+      padding: 18px 16px;
+      background-color: var(--guruji-tab-bg);
       border-radius: 8px;
-      margin: 0 var(--guruji-container-padding) 20px;
+      margin: 0 auto 20px;
+      max-width: 900px;
       border: 1px solid var(--guruji-border-color);
+      box-sizing: border-box;
   }
   
   .inputGroup {
@@ -184,13 +188,14 @@
   
   .addButton {
       width: 100%;
-      padding: 0;
+      padding: 12px 16px;
+      min-height: 44px;
       font-size: 1rem;
       font-weight: bold;
       color: var(--guruji-add-button-text);
-      background-color: var(--guruji-add-button-bg); /* Green */
+      background-color: var(--guruji-add-button-bg);
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
       text-transform: uppercase;
       transition: opacity 0.2s ease;
@@ -275,13 +280,14 @@
   }
   
   .modalAddButton {
-      /* padding: 10px 20px; */
+      padding: 12px 24px;
+      min-height: 44px;
       font-size: 0.9rem;
       font-weight: bold;
       color: var(--guruji-add-button-text);
-      background-color: var(--guruji-add-button-bg); /* Green */
+      background-color: var(--guruji-add-button-bg);
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
       text-transform: uppercase;
       transition: opacity 0.2s ease;
@@ -293,8 +299,10 @@
   
   /* --- Preview Area (Shared with Crossing) --- */
   .previewArea {
-      padding: 0 var(--guruji-container-padding);
-      margin-bottom: 80px; /* Space before fixed summary bar */
+      padding: 0 12px;
+      max-width: 900px;
+      margin: 0 auto 90px;
+      box-sizing: border-box;
   }
   
   .previewTitle {
@@ -383,13 +391,14 @@
   }
   
   .playButton {
-      padding: 0 25px;
+      padding: 12px 28px;
+      min-height: 44px;
       font-size: 1rem;
       font-weight: bold;
-      color: var(--guruji-play-button-text); /* Black */
-      background-color: var(--guruji-play-button-bg); /* Yellow */
+      color: var(--guruji-play-button-text);
+      background-color: var(--guruji-play-button-bg);
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
       text-transform: uppercase;
       transition: opacity 0.2s ease;

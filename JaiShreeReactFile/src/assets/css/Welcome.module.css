@@ -54,7 +54,7 @@
     background-color: var(--guruji-bg);
     color: var(--guruji-market-text-light); /* Default light text */
     min-height: 100vh;
-    padding-bottom: var(--footer-height); /* Space for fixed footer */
+    padding-bottom: calc(var(--footer-height) + 20px); /* Space for fixed footer */
     overflow-x: hidden;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   }
@@ -64,9 +64,16 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px var(--guruji-container-padding);
+    padding: 10px 16px;
     background-color: var(--guruji-header-bg);
     color: var(--guruji-header-text);
+    border-bottom: 1px solid rgba(255, 193, 7, 0.35);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
   }
   
   .gurujiHeaderMenuBtn {
@@ -108,11 +115,15 @@
   .gurujiTopNoticeBanner {
     background-color: var(--guruji-notice-banner-bg);
     color: var(--guruji-notice-banner-text);
-    padding: 10px var(--guruji-container-padding);
+    padding: 10px 16px;
     text-align: center;
     font-size: 0.9rem;
-    line-height: 1.4;
-    position: relative; /* For potential close button */
+    line-height: 1.45;
+    position: relative;
+    max-width: 1200px;
+    margin: 8px auto 0;
+    border-radius: 6px;
+    box-sizing: border-box;
   }
   /* Style links within the banner if needed */
   .gurujiTopNoticeBanner a {
@@ -125,12 +136,13 @@
   
   /* --- Action Buttons --- */
   .gurujiActionButtons {
-    display: grid; /* Use grid for flexible layout */
-    /* Adjust columns based on whether Telegram is present */
-    /* grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); */
-    grid-template-columns: repeat(3, 1fr); /* Default to 3 columns */
-    gap: 8px;
-    padding: 12px var(--guruji-container-padding);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 14px 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
   }
   
   /* Style for 4 buttons if Telegram exists */
@@ -146,20 +158,21 @@
   
   
   .gurujiActionButton {
-    padding: 8px 5px; /* Vertical padding */
-    font-size: 0.7rem;
+    padding: 11px 10px;
+    font-size: 0.78rem;
     font-weight: bold;
     color: var(--guruji-action-button-text);
     border: none;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
     text-transform: uppercase;
-    transition: opacity 0.2s ease;
-    text-align: center; /* Center text if it wraps */
+    transition: opacity 0.2s ease, transform 0.12s ease;
+    text-align: center;
+    min-height: 44px;
   }
   .gurujiActionButton:active { opacity: 0.8; }
   .gurujiActionButton svg { font-size: 1.1rem; } /* Icon size */
@@ -175,16 +188,44 @@
   
   /* --- Market List --- */
   .gurujiMarketList {
-    padding: 10px var(--guruji-container-padding);
+    padding: 10px 16px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    box-sizing: border-box;
+  }
+
+  @media (min-width: 720px) {
+    .gurujiMarketList {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .gurujiMarketList {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
   }
   
   .gurujiMarketCard {
-    border: 2px solid var(--guruji-market-card-border); /* Thick yellow border */
-    border-radius: 8px;
-    margin-bottom: 12px;
-    box-shadow: 0 1px 3px rgba(255, 255, 255, 0.1); /* Subtle shadow on dark bg */
+    border: 2px solid var(--guruji-market-card-border);
+    border-radius: 10px;
+    margin-bottom: 0;
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.1);
     overflow: hidden;
-    background-color: var(--guruji-market-card-bg); /* Card background */
+    background-color: var(--guruji-market-card-bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .gurujiMarketCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 193, 7, 0.2);
   }
   
   .gurujiMarketCardHeader {
@@ -240,13 +281,14 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     font-weight: bold;
-    font-size: 1.2rem; /* Larger result number */
-    line-height: 1;
-    padding: 4px 8px; /* Padding inside result box */
-    border-radius: 4px;
-    color: var(--guruji-market-text-light); /* White number */
-    min-width: 15px; /* Ensure minimum width */
+    font-size: 1.2rem;
+    line-height: 1.1;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: var(--guruji-market-text-light);
+    min-width: 44px;
   }
   .gurujiResultLabel small {
     font-size: 0.6rem;
@@ -277,8 +319,8 @@
   }
   
   .gurujiMarketPlayButton {
-    padding: 8px 10px; /* Adjust padding */
-    border-radius: 4px;
+    padding: 10px 14px;
+    border-radius: 6px;
     text-decoration: none;
     font-weight: bold;
     font-size: 0.8rem;
@@ -286,10 +328,10 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease, transform 0.12s ease;
     cursor: pointer;
     text-transform: uppercase;
-    min-width: 55px;
+    min-width: 78px;
     text-align: center;
     color: var(--guruji-market-button-text);
   }

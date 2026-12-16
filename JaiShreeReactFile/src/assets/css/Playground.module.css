@@ -31,9 +31,11 @@
   
   /* --- Main Betting Area --- */
   .bettingArea {
-      padding: var(--guruji-container-padding);
-      padding-bottom: 80px; /* Extra space at bottom before summary */
+      padding: 14px 16px 96px;
       background-color: var(--guruji-bg);
+      max-width: 1080px;
+      margin: 0 auto;
+      box-sizing: border-box;
   }
   
   /* --- Game Type Tabs --- */
@@ -92,8 +94,9 @@
   }
   
   .betTable {
+      width: 100%;
       border-collapse: collapse;
-      table-layout: fixed; /* Ensure columns are equal width */
+      table-layout: fixed;
   }
   
   .tableHeader {
@@ -115,18 +118,17 @@
   
   .betInput {
       width: 100%;
-      max-width: 50px; /* Limit input width */
+      max-width: 72px;
       background-color: var(--guruji-input-bg);
       border: 1px solid var(--guruji-input-border);
       color: var(--guruji-input-text);
       text-align: center;
       font-size: 0.9rem;
-      padding: 6px 2px; /* Adjust padding */
-      border-radius: 3px;
+      padding: 7px 4px;
+      border-radius: 4px;
       outline: none;
       box-sizing: border-box;
       transition: border-color 0.2s ease;
-      /* Remove number input spinners */
       -moz-appearance: textfield;
       appearance: textfield;
   }
@@ -166,13 +168,14 @@
   }
   
   .playButton {
-      padding: 0 25px;
+      padding: 12px 28px;
+      min-height: 44px;
       font-size: 1rem;
       font-weight: bold;
       color: var(--guruji-play-button-text); /* Black */
       background-color: var(--guruji-play-button-bg); /* Yellow */
       border: none;
-      border-radius: 5px;
+      border-radius: 6px;
       cursor: pointer;
       text-transform: uppercase;
       transition: opacity 0.2s ease;

@@ -118,6 +118,7 @@ class Admin extends CI_Controller
     function __construct()
     {
         parent::__construct();
+        $this->db->query("SET SESSION sql_mode=(SELECT REPLACE(@@sql_mode,'ONLY_FULL_GROUP_BY',''))");
         $this->load->model("Crud_model");
         $this->load->helper('cookie');
         $this->load->model('api_model');
@@ -1485,10 +1486,10 @@ $page_data['data'] = $this->db->get('create_game');
     cg.status, 
     cg.start_date, 
     cg.start_time, 
-    g.game_name as game_name, 
+    MAX(g.game_name) as game_name, 
     cg.end_date, 
     cg.end_time, 
-    gr.number, 
+    MAX(gr.number) as number, 
     cg.result_date, 
     cg.result_time, 
     COALESCE(SUM(gb.money), 0) as total_bid_amount,

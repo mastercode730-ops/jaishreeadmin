@@ -38,10 +38,12 @@
   .mineHeader {
     display: flex;
     align-items: center;
-    padding: 20px var(--guruji-container-padding);
-    background-color: var(--guruji-header-bg); /* Or a slightly different shade if needed */
-    border-bottom: 2px solid var(--guruji-border-color); /* Yellow border */
-    margin-bottom: 20px;
+    padding: 20px 16px;
+    background-color: var(--guruji-header-bg);
+    border-bottom: 2px solid var(--guruji-border-color);
+    margin: 0 auto 20px;
+    max-width: 960px;
+    box-sizing: border-box;
   }
   
   .profileImage {
@@ -80,24 +82,36 @@
   
   /* --- Options List --- */
   .optionsList {
-    padding: 0 var(--guruji-container-padding);
+    padding: 0 12px;
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    box-sizing: border-box;
+  }
+  @media (min-width: 720px) {
+    .optionsList {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
   }
   
   .optionItem {
     display: flex;
     align-items: center;
-    background-color: #1f1f1f; /* Dark item background */
-    border: 1px solid var(--guruji-border-color); /* Yellow border */
-    border-radius: 6px;
-    padding: 12px 15px;
-    margin-bottom: 12px;
-    text-decoration: none; /* For Links */
-    color: var(--guruji-text-light); /* White text */
+    background-color: #1f1f1f;
+    border: 1px solid var(--guruji-border-color);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 0;
+    text-decoration: none;
+    color: var(--guruji-text-light);
     cursor: pointer;
-    transition: background-color 0.2s ease;
-    width: 100%; /* Ensure buttons/links take full width */
-    box-sizing: border-box; /* Include padding/border in width */
-    text-align: left; /* Align text left */
+    transition: background-color 0.2s ease, transform 0.12s ease;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
     font-size: 0.9rem;
   }
   
@@ -138,8 +152,10 @@
   
   /* --- Logout Button --- */
   .logoutButtonContainer {
-      margin-top: 30px; /* Space above logout */
-      padding: 0 var(--guruji-container-padding);
+      margin: 24px auto 16px;
+      padding: 0 12px;
+      max-width: 960px;
+      box-sizing: border-box;
   }
   .logoutButton {
     display: flex;

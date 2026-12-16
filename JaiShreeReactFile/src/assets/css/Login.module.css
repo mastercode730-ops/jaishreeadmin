@@ -137,16 +137,17 @@
   
   .loginButton {
     width: 100%;
-    padding: 0;
+    padding: 13px 16px;
+    min-height: 46px;
     font-size: 1rem;
     font-weight: bold;
     color: var(--guruji-button-primary-text); /* Black */
     background-color: var(--guruji-button-primary-bg); /* Yellow */
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
     cursor: pointer;
     text-transform: uppercase;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease, transform 0.1s ease;
   }
   
   .loginButton:disabled {

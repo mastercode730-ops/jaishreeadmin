@@ -2024,22 +2024,45 @@ $page_data['data'] = $this->db->get();
                 $create_game_table = $this->Crud_model->fetch('create_game', array('id' => $game_id));
                 $game_table = $create_game_table->row();
                 if ($game_checkbox && !$TESTING) {
-                    // Get the current date
-                    $current_date = new DateTime();
+                    // Preserve overnight day offsets (e.g. DISHWAR ending next day) while anchoring to current date
+                    $orig_start = new DateTime($game_table->start_date);
+                    $orig_end = new DateTime($game_table->end_date);
+                    $orig_result = new DateTime($game_table->result_date);
+                    $orig_res = !empty($game_table->res_date) ? new DateTime($game_table->res_date) : clone $orig_result;
+
+                    $end_offset = (int)$orig_start->diff($orig_end)->format('%r%a');
+                    $result_offset = (int)$orig_start->diff($orig_result)->format('%r%a');
+                    $res_offset = (int)$orig_start->diff($orig_res)->format('%r%a');
+
+                    // If end_time < start_time and offset was 0, treat as overnight (+1 day)
+                    if ($end_offset <= 0 && strtotime($game_table->end_time) < strtotime($game_table->start_time)) {
+                        $end_offset = 1;
+                    }
+                    if ($result_offset <= 0 && strtotime($game_table->result_time) < strtotime($game_table->start_time)) {
+                        $result_offset = 1;
+                    }
+
+                    $today_str = date('Y-m-d');
+                    $current_date = new DateTime($today_str);
                     $month_end_date = (clone $current_date)->modify('last day of this month');
-                    
-                    // Determine whether to add 2 days or 1 day
                     $days_to_add = ($current_date->diff($month_end_date)->days === 1) ? 2 : 1;
+
+                    // If previous session date is older than today, anchor new session to today (or +1 day if already passed)
+                    if ($game_table->start_date < $today_str) {
+                        $new_start_date = $today_str;
+                    } else {
+                        $new_start_date = date_add_days($game_table->start_date, $days_to_add);
+                    }
 
                     $insert_data = array(
                         'game_id' => $game_table->game_id,
-                        'start_date' => date_add_days($game_table->start_date, $days_to_add),
+                        'start_date' => $new_start_date,
                         'start_time' => $game_table->start_time,
-                        'end_date' => date_add_days($game_table->end_date, $days_to_add),
+                        'end_date' => date_add_days($new_start_date, $end_offset),
                         'end_time' => $game_table->end_time,
-                        'result_date' => date_add_days($game_table->result_date, $days_to_add),
+                        'result_date' => date_add_days($new_start_date, $result_offset),
                         'result_time' => $game_table->result_time,
-                        'res_date' => date_add_days($game_table->res_date, $days_to_add),
+                        'res_date' => date_add_days($new_start_date, $res_offset),
                         'res_time' => $game_table->res_time,
                         'date' => date("Y-m-d"),
                         'time' => date("H:i:s")

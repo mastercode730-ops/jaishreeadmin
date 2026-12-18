@@ -236,38 +236,72 @@ function showLoader() {
                             <tr>
                                 <th>S no.</th>
                                 <th>Game Name</th>
-                                <th>End Date</th>
-                                <th>Result Date</th>
+                                <th>Start Date &amp; Time</th>
+                                <th>End Date &amp; Time</th>
+                                <th>Result Date &amp; Time</th>
                                 <th>Total Bid Amount</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php $i = 1;
-                            
-                            $data = $this->Crud_model->fetch('create_game', array('status' => 0), 'DESC');
+                            $this->db->select('cg.*, g.game_name');
+                            $this->db->from('create_game cg');
+                            $this->db->join('game g', 'g.id = cg.game_id', 'left');
+                            $this->db->where('cg.status', 0);
+                            $this->db->order_by('cg.end_date', 'DESC');
+                            $this->db->order_by('cg.end_time', 'DESC');
+                            $this->db->order_by('cg.id', 'DESC');
+                            $data = $this->db->get();
                             foreach ($data->result() as $row) :
-                                $get_game = $this->Crud_model->fetch('game', array('id' => $row->game_id));
+                                $startTs = strtotime(trim($row->start_date . ' ' . $row->start_time));
+                                $endTs   = strtotime(trim($row->end_date . ' ' . $row->end_time));
+                                $isOvernight = ($row->end_date > $row->start_date);
+
+                                // Latest declared result for this session (or latest declared for this game)
+                                $declaredRes = $this->db->order_by('id', 'DESC')->limit(1)->get_where('game_result', array('create_game_id' => $row->id))->row();
+                                if (!$declaredRes) {
+                                    $declaredRes = $this->db->order_by('id', 'DESC')->limit(1)->get_where('game_result', array('game_id' => $row->game_id))->row();
+                                }
+
+                                // Accurate Total Bid Amount (active non-cancelled bets only)
+                                $this->db->select('COALESCE(SUM(CAST(game_bet.money AS DECIMAL(12,2))), 0) as total_bet_money', false);
+                                $this->db->from('game_bet');
+                                $this->db->where('game_bet.game_id', $row->id);
+                                $this->db->where("(game_bet.cancel_at IS NULL OR game_bet.cancel_at = '')", null, false);
+                                $this->db->where('game_bet.status !=', '2');
+                                if ($agentId) {
+                                    $this->db->where('game_bet.aid', $agentId);
+                                }
+                                $result = $this->db->get()->row();
+                                $totalBidAmt = ($result && $result->total_bet_money > 0) ? $result->total_bet_money : 0;
                             ?>
                                 <tr>
                                     <td><?= $i++; ?></td>
-                                    <td><?= $get_game->row('game_name'); ?></td>
-                                    <td><?= $row->end_date; ?></td>
-                                    <td><?= $row->result_date; ?></td>
-                                    <?php 
-                                    //$grand_total =  $this->db->select_sum('money')->get_where('game_bet', array('game_id' => $row->id, 'cancel_at'=>null));
-                                    $this->db->select_sum('game_bet.money', 'total_bet_money');
-$this->db->from('game_bet');
-$this->db->where('game_bet.game_id', $row->id);
-$this->db->where('game_bet.cancel_at', null); // Checks for IS NULL
-if ($agentId) {
-    $this->db->where('game_bet.aid', $agentId);
-}
-$grand_total = $this->db->get();
-$result = $grand_total->row();
-                                    ?>
-                                    
-                                    <td><?= $result->total_bet_money > 0 ? $result->total_bet_money : 0 ?></td>
+                                    <td>
+                                        <strong><?= htmlspecialchars($row->game_name ?? 'N/A'); ?></strong>
+                                        <?php if ($isOvernight): ?>
+                                            <span class="badge badge-info ml-1" style="font-size:10px;">Next Day End</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td><?= $startTs ? date('d M Y, h:i A', $startTs) : $row->start_date; ?></td>
+                                    <td><?= $endTs ? date('d M Y, h:i A', $endTs) : $row->end_date; ?></td>
+                                    <td>
+                                        <?php if ($declaredRes && !empty($declaredRes->date)):
+                                            $resTs = strtotime(trim($declaredRes->date . ' ' . ($declaredRes->time ?? '00:00:00')));
+                                        ?>
+                                            <span><?= $resTs ? date('d M Y, h:i A', $resTs) : $declaredRes->date; ?></span>
+                                            <span class="badge badge-success ml-1">#<?= str_pad($declaredRes->number, 2, '0', STR_PAD_LEFT); ?></span>
+                                        <?php elseif (!empty($row->result_date)):
+                                            $schedResTs = strtotime(trim($row->result_date . ' ' . ($row->result_time ?? '00:00:00')));
+                                        ?>
+                                            <span><?= $schedResTs ? date('d M Y, h:i A', $schedResTs) : $row->result_date; ?></span>
+                                            <span class="badge badge-warning ml-1">Scheduled</span>
+                                        <?php else: ?>
+                                            <span class="text-muted">Pending</span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td><strong>₹<?= number_format((float)$totalBidAmt, 2); ?></strong></td>
                                     <td><a href="<?= base_url('admin/game_details') ?>?game_id=<?= $row->id ?>">
                                             <i id="<?= $row->id ?>" class="fa fa-gamepad" style="background-color: #f8a232; margin: 0px 2px;" data-toggl="tooltip" data-placement="top" title="Game Details"></i>
                                         </a>

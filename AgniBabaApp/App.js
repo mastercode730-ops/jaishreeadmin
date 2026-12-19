@@ -14,7 +14,7 @@ import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
-const APP_URL = "https://matkasatta.online/login";
+const APP_URL = "https://agnibaba.com/login";
 
 function MainApp() {
   const webViewRef = useRef(null);

@@ -29,7 +29,7 @@ function Dashboard() {
   const [NoticeStatus, setNoticeStatus] = useState(true); // Keep notice logic
 
   const {
-    app_name = "JAI SHREE MATKA", // Default App Name from image
+    app_name = "AGNI BABA", // Default App Name from image
     getMarkets,
     isAuthenticated,
     profile,

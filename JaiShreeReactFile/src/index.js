@@ -5,6 +5,7 @@ import CopyPaste from './components/CopyPaste';
 import Crossing from './components/Crossing';
 import Mine from './components/mine';
 import Login from './components/Login';
+import LandingPage from './components/LandingPage';
 import Dashboard from './components/Dashboard';
 import GameChart from './components/GameChart';
 import Privacypolicy from './components/pages/Privacy_policy';
@@ -47,7 +48,7 @@ const App = () => {
         <CustomBackHandler />
         <AnimatePresence mode="wait">
           <Routes>
-            <Route path="/" exact element={<Login />} />
+            <Route path="/" exact element={<LandingPage />} />
             <Route path="/login" exact element={<Login />} />
             <Route path="/receipt" exact element={<Receipt />} />
             <Route path="/register/:refcode?" exact element={<Register />} />

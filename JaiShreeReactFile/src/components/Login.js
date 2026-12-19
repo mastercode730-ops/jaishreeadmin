@@ -29,7 +29,7 @@ function Login() {
       login,
       WhatsappMessageSupport,
       TelegramLink = "https://t.me/pushpendratechnology", // Default Telegram link
-      app_name = "JAI SHREE MATKA", // Default App Name
+      app_name = "AGNI BABA", // Default App Name
       app_logo = "/favicon.png" // Default Logo
     } = useContext(AuthContext);
 

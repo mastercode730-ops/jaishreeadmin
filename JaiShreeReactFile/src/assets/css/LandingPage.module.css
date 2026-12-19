@@ -1,0 +1,504 @@
+.page {
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #202124;
+  font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.playBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #5f6368;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.webLoginLink {
+  font-size: 13px;
+  font-weight: 600;
+  color: #01875f;
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid #dadce0;
+  transition: background-color 0.15s ease;
+}
+
+.webLoginLink:hover {
+  background-color: #e6f4ea;
+  border-color: #01875f;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 44px;
+}
+
+.heroLeft {
+  flex: 1;
+  min-width: 0;
+}
+
+.appTitle {
+  font-size: 40px;
+  font-weight: 600;
+  color: #202124;
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+}
+
+.devName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #01875f;
+  margin: 0 0 24px;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin-bottom: 28px;
+}
+
+.statItem {
+  padding: 0 24px;
+  border-right: 1px solid #dadce0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.statItem:first-child {
+  padding-left: 0;
+  align-items: flex-start;
+}
+
+.statItem:last-child {
+  border-right: none;
+}
+
+.statTop {
+  font-size: 15px;
+  font-weight: 600;
+  color: #202124;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.statSub {
+  font-size: 12px;
+  color: #5f6368;
+  margin-top: 3px;
+}
+
+.ageBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #202124;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+}
+
+.actionsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.installBtn {
+  background-color: #01875f;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 56px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.installBtn:hover {
+  background-color: #016e4d;
+}
+
+.installBtn:active {
+  transform: scale(0.98);
+}
+
+.wishlistBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  color: #01875f;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.wishlistBtn:hover {
+  background-color: #e6f4ea;
+}
+
+.heroRight {
+  flex-shrink: 0;
+}
+
+.logoCard {
+  width: 220px;
+  height: 220px;
+  background-color: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f1f3f4;
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 20px;
+}
+
+/* Main Content Grid: Screenshots Left + Developer Contact Right */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 40px;
+  align-items: start;
+}
+
+.carouselWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.carouselTrack {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 6px 4px 14px;
+  scrollbar-width: none;
+}
+
+.carouselTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.carouselArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e8eaed;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #3c4043;
+  font-size: 20px;
+  z-index: 5;
+}
+
+.carouselArrow:hover {
+  background-color: #f8f9fa;
+}
+
+.arrowLeft {
+  left: -14px;
+}
+
+.arrowRight {
+  right: -14px;
+}
+
+/* App Screenshot Mockup Cards */
+.shotCard {
+  flex: 0 0 185px;
+  height: 350px;
+  border-radius: 14px;
+  border: 1px solid #dadce0;
+  background: #0d0e12;
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+}
+
+.shotHeader {
+  background: #000000;
+  border-bottom: 1.5px solid #ffc107;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffc107;
+  text-transform: uppercase;
+}
+
+.shotBody {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.shotBanner {
+  background: linear-gradient(135deg, #1a1a2e, #0d47a1);
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.shotBannerTitle {
+  color: #ffc107;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.shotBtnRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.shotMiniBtn {
+  padding: 4px 2px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 8px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.shotMarketRow {
+  background: #1a1c22;
+  border: 1px solid rgba(255, 193, 7, 0.45);
+  border-radius: 6px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shotGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+}
+
+.shotCell {
+  background: #1b3a6b;
+  border: 1px solid #3b82f6;
+  border-radius: 3px;
+  text-align: center;
+  padding: 4px 0;
+  font-size: 8px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.shotInputMock {
+  background: #1f222a;
+  border: 1px solid #444;
+  border-radius: 5px;
+  padding: 7px 8px;
+  color: #9aa0a6;
+  font-size: 9px;
+}
+
+.shotGreenBtn {
+  background: #198754;
+  color: #fff;
+  text-align: center;
+  padding: 7px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 9px;
+}
+
+.shotHistoryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 7px;
+  border-radius: 6px;
+  background: #191b22;
+  border-left: 3px solid #ffc107;
+  font-size: 9px;
+}
+
+/* Developer Contact */
+.devSection {
+  padding-top: 4px;
+}
+
+.devHeading {
+  font-size: 20px;
+  font-weight: 500;
+  color: #202124;
+  margin: 0 0 20px;
+}
+
+.devItem {
+  margin-bottom: 18px;
+}
+
+.devLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: #202124;
+  margin: 0 0 3px;
+}
+
+.devValue {
+  font-size: 13px;
+  color: #5f6368;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* About Section */
+.aboutSection {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid #e8eaed;
+  max-width: 780px;
+}
+
+.aboutHeading {
+  font-size: 18px;
+  font-weight: 600;
+  color: #202124;
+  margin: 0 0 10px;
+}
+
+.aboutText {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #5f6368;
+  margin: 0;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    padding: 12px 16px;
+  }
+
+  .container {
+    padding: 20px 16px 48px;
+  }
+
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .appTitle {
+    font-size: 24px;
+  }
+
+  .devName {
+    font-size: 13px;
+    margin-bottom: 14px;
+  }
+
+  .logoCard {
+    width: 88px;
+    height: 88px;
+    border-radius: 18px;
+    padding: 6px;
+  }
+
+  .statsRow {
+    margin-bottom: 18px;
+  }
+
+  .statItem {
+    padding: 0 12px;
+    min-width: 68px;
+  }
+
+  .actionsRow {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .installBtn {
+    width: 100%;
+    padding: 12px 24px;
+  }
+
+  .wishlistBtn {
+    justify-content: center;
+  }
+
+  .arrowLeft,
+  .arrowRight {
+    display: none;
+  }
+}

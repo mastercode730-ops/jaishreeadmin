@@ -136,9 +136,13 @@
   }
   
   .loginButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     padding: 13px 16px;
     min-height: 46px;
+    line-height: 1;
     font-size: 1rem;
     font-weight: bold;
     color: var(--guruji-button-primary-text); /* Black */

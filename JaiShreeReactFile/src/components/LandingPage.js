@@ -145,7 +145,7 @@ function LandingPage() {
                     <div className={styles.shotMiniBtn} style={{ background: "#ffc107", color: "#000" }}>ADD FUND</div>
                     <div className={styles.shotMiniBtn} style={{ background: "#dc3545" }}>WITHDRAW</div>
                   </div>
-                  {["DESAWAR", "FARIDABAD", "SHREE GANESH", "DELHI BAZAAR"].map((m) => (
+                  {["DESAWAR", "FARIDABAD", "SHREE GANESH"].map((m) => (
                     <div key={m} className={styles.shotMarketRow}>
                       <div>
                         <div style={{ fontWeight: 700, color: "#ffc107", fontSize: 9 }}>{m}</div>
@@ -205,9 +205,9 @@ function LandingPage() {
                 <div className={styles.shotBody} style={{ gap: 10, paddingTop: 14 }}>
                   <div className={styles.shotInputMock}>Enter Digit Pairs (123456)</div>
                   <div className={styles.shotInputMock}>Enter Amount (₹)</div>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 9 }}>
-                    <span>☑ With Palti</span>
-                    <span style={{ background: "#25d366", padding: "3px 6px", borderRadius: 4, fontWeight: 700 }}>WhatsApp Paste</span>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 6, fontSize: 9 }}>
+                    <span style={{ whiteSpace: "nowrap" }}>☑ With Palti</span>
+                    <span style={{ background: "#25d366", color: "#fff", padding: "4px 7px", borderRadius: 4, fontWeight: 700, fontSize: 8, whiteSpace: "nowrap" }}>WA Paste</span>
                   </div>
                   <div className={styles.shotGreenBtn}>ADD BET</div>
                 </div>

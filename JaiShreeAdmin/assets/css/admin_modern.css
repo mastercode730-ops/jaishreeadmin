@@ -1,0 +1,488 @@
+/* ==========================================================================
+   AGNI BABA ADMIN — Modern Compact Responsive UI/UX Theme
+   Preserves 100% of existing routes, buttons, modals & flows.
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f1f5f9 !important;
+  color: #1e293b !important;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 13.5px;
+  overflow-x: hidden;
+}
+
+/* --- Top Navbar (Compact 56px, Sticky, Clean Shadow) --- */
+.navbar.default-layout-navbar {
+  height: 56px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+}
+
+.navbar.default-layout-navbar .navbar-brand-wrapper {
+  height: 56px !important;
+  width: 235px !important;
+  background: #0f172a !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 14px !important;
+  justify-content: flex-start !important;
+}
+
+.navbar.default-layout-navbar .navbar-brand-wrapper .brand-logo {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+}
+
+.navbar.default-layout-navbar .navbar-brand-wrapper .brand-logo img {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  border: 2px solid #f5b700 !important;
+  background: #fff;
+}
+
+.agni-brand-text {
+  color: #f8fafc !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.8px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.agni-brand-sub {
+  display: block;
+  color: #f5b700 !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.navbar.default-layout-navbar .navbar-brand-wrapper .brand-logo-mini img {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  border: 2px solid #f5b700 !important;
+}
+
+.navbar.default-layout-navbar .navbar-menu-wrapper {
+  height: 56px !important;
+  width: calc(100% - 235px) !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  color: #334155 !important;
+}
+
+.navbar.default-layout-navbar .navbar-menu-wrapper .navbar-toggler {
+  color: #334155 !important;
+  font-size: 20px !important;
+  padding: 6px 8px !important;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.navbar.default-layout-navbar .navbar-menu-wrapper .navbar-toggler:hover {
+  background: #f1f5f9;
+}
+
+.navbar .nav-profile .nav-profile-text p {
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  color: #0f172a !important;
+  margin: 0 !important;
+}
+
+/* --- Sidebar (High-Contrast Dark Slate, Compact, Fits Without Scrolling) --- */
+.page-body-wrapper {
+  padding-top: 56px !important;
+  min-height: calc(100vh - 56px) !important;
+}
+
+.sidebar {
+  width: 235px !important;
+  background: #0f172a !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  min-height: calc(100vh - 56px) !important;
+  padding-top: 8px !important;
+  transition: width 0.2s ease, transform 0.2s ease !important;
+}
+
+.sidebar .nav {
+  padding: 0 8px 16px !important;
+  margin: 0 !important;
+}
+
+.sidebar .nav .nav-item {
+  padding: 0 !important;
+  margin-bottom: 2px !important;
+}
+
+.sidebar .nav .nav-item .nav-link {
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  color: #cbd5e1 !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+.sidebar .nav .nav-item .nav-link .menu-title {
+  font-size: 12.8px !important;
+  font-weight: 500 !important;
+  color: inherit !important;
+  line-height: 1.2 !important;
+}
+
+.sidebar .nav .nav-item .nav-link i.menu-icon {
+  font-size: 16px !important;
+  color: #94a3b8 !important;
+  margin-left: auto !important;
+}
+
+.sidebar .nav .nav-item .nav-link i.menu-arrow {
+  color: #64748b !important;
+  margin-right: 6px !important;
+}
+
+.sidebar .nav .nav-item .nav-link:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+}
+
+.sidebar .nav .nav-item .nav-link:hover i.menu-icon {
+  color: #f5b700 !important;
+}
+
+.sidebar .nav .nav-item.active > .nav-link,
+.sidebar .nav .nav-item .nav-link.active {
+  background: linear-gradient(90deg, rgba(245, 183, 0, 0.2), rgba(245, 183, 0, 0.06)) !important;
+  color: #f5b700 !important;
+  font-weight: 600 !important;
+  border-left: 3px solid #f5b700;
+}
+
+.sidebar .nav .nav-item.active > .nav-link i.menu-icon,
+.sidebar .nav .nav-item .nav-link.active i.menu-icon {
+  color: #f5b700 !important;
+}
+
+.sidebar .nav.sub-menu {
+  background: rgba(15, 23, 42, 0.65) !important;
+  border-left: 1px solid rgba(148, 163, 184, 0.2);
+  margin: 2px 0 4px 12px !important;
+  padding: 4px 0 4px 8px !important;
+}
+
+.sidebar .nav.sub-menu .nav-item .nav-link {
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  color: #94a3b8 !important;
+}
+
+.sidebar .nav.sub-menu .nav-item .nav-link:hover {
+  color: #f5b700 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* --- Main Content Workspace (Remove Excessive Padding & Whitespace) --- */
+.main-panel {
+  width: calc(100% - 235px) !important;
+  background: #f1f5f9 !important;
+}
+
+.content-wrapper {
+  background: #f1f5f9 !important;
+  padding: 14px 18px 24px !important;
+  min-height: calc(100vh - 56px) !important;
+}
+
+.card {
+  border-radius: 12px !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05) !important;
+  background: #ffffff !important;
+  margin-bottom: 14px !important;
+}
+
+.card .card-body {
+  padding: 14px 16px !important;
+}
+
+.page-header {
+  margin: 0 0 12px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.page-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-title .page-title-icon {
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #0f172a, #334155) !important;
+  color: #f5b700 !important;
+}
+
+/* --- Compact Dashboard KPI Cards (4-per-row, Clean Contrast, No Giant Gaps) --- */
+.grid-margin {
+  margin-bottom: 12px !important;
+}
+
+.card.card-img-holder {
+  border: none !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease !important;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.09) !important;
+}
+
+.card.card-img-holder:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14) !important;
+}
+
+.card.card-img-holder .card-body {
+  padding: 13px 15px !important;
+  min-height: 82px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.card.card-img-holder h5 {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  opacity: 0.92;
+  margin-bottom: 5px !important;
+}
+
+.card.card-img-holder h4 {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
+  letter-spacing: 0.2px;
+}
+
+.card.card-img-holder .card-img-absolute {
+  opacity: 0.22 !important;
+  max-height: 100%;
+}
+
+/* Refined KPI Color Palette */
+.bg-gradient-danger {
+  background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%) !important;
+}
+.bg-gradient-success {
+  background: linear-gradient(135deg, #059669 0%, #34d399 100%) !important;
+}
+.bg-gradient-info {
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%) !important;
+}
+.bg-gradient-primary {
+  background: linear-gradient(135deg, #4f46e5 0%, #818cf8 100%) !important;
+}
+.bg-gradient-warning {
+  background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%) !important;
+}
+
+/* --- Tables: Clean, Compact, Fit Columns Without Excessive Scrolling --- */
+.scroll,
+.table-responsive {
+  width: 100% !important;
+  overflow-x: auto !important;
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff;
+}
+
+.table {
+  width: 100% !important;
+  margin-bottom: 0 !important;
+  border-collapse: collapse !important;
+  font-size: 12.5px !important;
+}
+
+.table thead th,
+.table .table_head th {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.45px !important;
+  padding: 9px 10px !important;
+  border: 1px solid #1e293b !important;
+  white-space: nowrap !important;
+}
+
+.table tbody td {
+  padding: 7px 10px !important;
+  vertical-align: middle !important;
+  border-color: #e2e8f0 !important;
+  color: #1e293b !important;
+  font-size: 12.5px !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: #f8fafc !important;
+}
+
+.table tbody tr:hover {
+  background-color: #eff6ff !important;
+}
+
+/* Action icons & buttons */
+.btn {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 12.5px !important;
+  padding: 6px 12px !important;
+  transition: transform 0.1s ease, opacity 0.15s ease !important;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.fa-gamepad,
+.table td i.fa {
+  border-radius: 6px !important;
+  padding: 6px 8px !important;
+  color: #ffffff !important;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.table td i.fa:hover {
+  transform: scale(1.06);
+  opacity: 0.92;
+}
+
+.badge {
+  border-radius: 6px !important;
+  padding: 4px 7px !important;
+  font-weight: 600 !important;
+}
+
+/* Form inputs & Modals */
+.form-control,
+select.form-control {
+  border-radius: 8px !important;
+  border: 1px solid #cbd5e1 !important;
+  font-size: 13px !important;
+  padding: 7px 10px !important;
+  height: auto !important;
+}
+
+.form-control:focus {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+}
+
+.modal-content {
+  border-radius: 14px !important;
+  border: none !important;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.25) !important;
+}
+
+/* DataTables spacing */
+.dataTables_wrapper {
+  padding: 10px 12px !important;
+}
+
+/* --- Global Click/Navigation Loading Bar & Spinner --- */
+#agni-top-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #f5b700, #10b981, #3b82f6);
+  z-index: 999999;
+  transition: width 0.35s ease, opacity 0.2s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#agni-top-loader.active {
+  width: 82%;
+  opacity: 1;
+}
+
+#agni-page-spinner {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(245, 183, 0, 0.5);
+  border-radius: 999px;
+  padding: 8px 16px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+  z-index: 999999;
+}
+
+#agni-page-spinner.active {
+  display: inline-flex;
+}
+
+.agni-spin-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(245, 183, 0, 0.3);
+  border-top-color: #f5b700;
+  border-radius: 50%;
+  animation: agniSpin 0.65s linear infinite;
+}
+
+@keyframes agniSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- Responsive Mobile / Tablet Adjustments --- */
+@media (max-width: 991px) {
+  .navbar.default-layout-navbar .navbar-brand-wrapper {
+    width: auto !important;
+  }
+  .navbar.default-layout-navbar .navbar-menu-wrapper {
+    width: auto !important;
+    flex: 1;
+  }
+  .main-panel {
+    width: 100% !important;
+  }
+  .content-wrapper {
+    padding: 10px 10px 20px !important;
+  }
+}

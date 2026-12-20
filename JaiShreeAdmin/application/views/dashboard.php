@@ -36,11 +36,21 @@
                 </div>
                 <?php }
                 }else{ ?>
-                    <a class="btn btn-primary" href="?submit" onclick="showLoader()">Check Date Wise Profit Loss</a>
-
-<!-- Loader -->
-<div id="loader" style="display: none;">
-    <img src="https://cdn.pixabay.com/animation/2023/05/02/04/29/04-29-06-428_512.gif" alt="Loading..." />
+                    <div class="d-flex align-items-center justify-content-between px-3 pt-3 pb-1 flex-wrap" style="gap:10px;">
+                        <div class="page-header mb-0">
+                            <h4 class="page-title">
+                                <span class="page-title-icon mr-2">
+                                    <i class="mdi mdi-home"></i></span> <?php echo $level == 2 ? "Welcome to Agent": "Dashboard" ?>
+                            </h4>
+                        </div>
+                        <?php if($level == 1 || $level == 0){ ?>
+                        <a class="btn btn-primary btn-sm" href="?submit" onclick="showLoader()">
+                            <i class="fa fa-chart-line mr-1"></i> Check Date Wise Profit Loss
+                        </a>
+                        <?php } ?>
+                    </div>
+<div id="loader" style="display: none; text-align:center; padding:8px;">
+    <span class="badge badge-dark p-2">Loading 10-Day Profit / Loss...</span>
 </div>
 <script>
 function showLoader() {
@@ -61,15 +71,9 @@ function showLoader() {
                 }
                 ?>
                 <?php if($level == 1 || $level == 0){ ?>
-                <div style="border: none;" class="card-body">
-                    <div class="page-header">
-                        <h4 class="page-title" style="font-size: 1.5rem">
-                            <span class="page-title-icon bg-gradient-primary text-white mr-2">
-                                <i class="mdi mdi-home"></i></span> <?php echo $level == 2 ? "Welcome to Agent": "Dashboard" ?>
-                        </h4>
-                    </div>
-                    <div class="row pt-2">
-                        <div class="col-md-4 stretch-card grid-margin">
+                <div style="border: none;" class="card-body pt-2">
+                    <div class="row">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-danger card-img-holder text-white">
                                 <a href="<?= base_url('admin/all_users') ?>" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -81,7 +85,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-success card-img-holder text-white">
                                 <a href="<?= base_url('admin/pending_req') ?>" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -92,7 +96,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-info card-img-holder text-white">
                                 <a href="<?= base_url('admin/pending_withdraw') ?>" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -103,18 +107,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
-                            <div class="card bg-gradient-info card-img-holder text-white">
-                                <a href="<?= base_url('admin/pending_withdraw') ?>" style="text-decoration: none;">
-                                    <div class="card-body" style="padding: 0%">
-                                        <img src="/assets/images/circle.svg" class="card-img-absolute" alt="circle-image" />
-                                        <h5 class="font-weight-normal mb-3 text-white">Total Pending Withdrawal Request</h5>
-                                        <h4 style='color:snow;'>+ <?= $this->Crud_model->fetch('payment_request', adarshArrayManage(array('status' => 0, 'type' => 2),$agentId))->num_rows(); ?></h4>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -126,7 +119,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -139,7 +132,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -152,7 +145,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -165,7 +158,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -177,7 +170,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -188,7 +181,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -201,7 +194,7 @@ function showLoader() {
                             </div>
                         </div>
                         
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -213,7 +206,7 @@ function showLoader() {
                                 </a>
                             </div>
                         </div>
-                        <div class="col-md-4 stretch-card grid-margin">
+                        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 stretch-card grid-margin">
                             <div class="card bg-gradient-primary card-img-holder text-white">
                                 <a href="#" style="text-decoration: none;">
                                     <div class="card-body" style="padding: 0%">
@@ -229,7 +222,8 @@ function showLoader() {
                 
                 
                 <?php } ?>
-                <h4 class="mb-4">Running Game</h4>
+                <div class="px-3 pb-3">
+                <h5 class="mb-2 font-weight-bold" style="color:#0f172a;">Running Game</h5>
                 <div class="scroll">
                     <table class="table table-striped table-bordered">
                         <thead class="table_head">
@@ -310,6 +304,7 @@ function showLoader() {
                             <?php endforeach; ?>
                         </tbody>
                     </table>
+                </div>
                 </div>
             </div>
         </div>

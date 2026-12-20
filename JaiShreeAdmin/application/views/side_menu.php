@@ -1,8 +1,16 @@
     <div class="container-scroller">
       <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
-        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center pt-1">
-          <a class="navbar-brand brand-logo pr-5" href=""><img style="height: 100%; width:37%;" src="<?php echo base_url('assets/images/casino-logo.png'); ?>" alt="logo" /></a>
-          <a class="navbar-brand brand-logo-mini" href=""><img style="height: 100%; width:80%;" src="<?php echo base_url('assets/images/casino-logo.png'); ?>" alt="logo" /></a>
+        <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-start">
+          <a class="navbar-brand brand-logo" href="<?php echo base_url('admin/dashboard'); ?>">
+            <img src="<?php echo base_url('assets/images/casino-logo.png?v=2'); ?>" alt="AGNI BABA" />
+            <div>
+              <span class="agni-brand-text">AGNI BABA</span>
+              <span class="agni-brand-sub">Admin Panel</span>
+            </div>
+          </a>
+          <a class="navbar-brand brand-logo-mini" href="<?php echo base_url('admin/dashboard'); ?>">
+            <img src="<?php echo base_url('assets/images/casino-logo.png?v=2'); ?>" alt="AGNI BABA" />
+          </a>
         </div>
         <div class="navbar-menu-wrapper d-flex align-items-stretch">
           <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -43,7 +51,6 @@
         <nav class="sidebar sidebar-offcanvas" id="sidebar">
           <ul class="nav">
             <li class="nav-item">
-                <br>
               <a class="nav-link" href="<?php echo base_url('admin/dashboard'); ?>">
                 <span class="menu-title">Dashboard</span>
                 <i class="mdi mdi-home menu-icon"></i>

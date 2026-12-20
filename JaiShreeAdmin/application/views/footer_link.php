@@ -17,3 +17,42 @@
 <script src="<?= base_url('assets/js/jquery.dataTables.min.js'); ?>"></script>
 <script src="<?= base_url('assets/js/dataTables.bootstrap4.min.js'); ?>"></script>
 <script src="<?= base_url('assets/js/datatable-basic.min.js'); ?>"></script>
+
+<!-- Global Smooth Click / Submit Loading Feedback -->
+<div id="agni-top-loader"></div>
+<div id="agni-page-spinner"><span class="agni-spin-dot"></span><span>Loading...</span></div>
+<script>
+(function() {
+  var bar = document.getElementById('agni-top-loader');
+  var spin = document.getElementById('agni-page-spinner');
+  function showLoading() {
+    if (bar) bar.classList.add('active');
+    if (spin) spin.classList.add('active');
+  }
+  function hideLoading() {
+    if (bar) bar.classList.remove('active');
+    if (spin) spin.classList.remove('active');
+  }
+  window.addEventListener('pageshow', hideLoading);
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (
+      !href ||
+      href.startsWith('#') ||
+      href.startsWith('javascript:') ||
+      link.hasAttribute('data-toggle') ||
+      link.hasAttribute('data-bs-toggle') ||
+      link.getAttribute('target') === '_blank' ||
+      link.hasAttribute('download')
+    ) return;
+    showLoading();
+  });
+  document.addEventListener('submit', function(e) {
+    if (e.target && e.target.tagName === 'FORM') {
+      showLoading();
+    }
+  });
+})();
+</script>

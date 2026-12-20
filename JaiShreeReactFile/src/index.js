@@ -34,6 +34,9 @@ import { AnimatePresence } from "framer-motion";
 const App = () => {
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker
+      .register("/sw.js")
+      .catch((error) => console.log("PWA SW registration failed:", error));
+    navigator.serviceWorker
       .register("/firebase-messaging-sw.js")
       .then((registration) => {
         console.log("Service Worker registered:", registration);

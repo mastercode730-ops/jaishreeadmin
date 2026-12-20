@@ -1,8 +1,8 @@
-import React, { useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { FaBookmark, FaChevronLeft, FaChevronRight, FaStar } from "react-icons/fa";
+import { FaBookmark, FaChevronLeft, FaChevronRight, FaDownload, FaStar, FaTimes } from "react-icons/fa";
 import styles from "../assets/css/LandingPage.module.css";
 
 const APK_URL = "/downloads/agni-baba.apk";
@@ -10,12 +10,41 @@ const APK_FILENAME = "Agni-Baba.apk";
 
 function LandingPage() {
   const trackRef = useRef(null);
+  const navigate = useNavigate();
   const [wishlisted, setWishlisted] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState(null);
+  const [isInstalled, setIsInstalled] = useState(false);
+  const [installModalOpen, setInstallModalOpen] = useState(false);
 
-  const triggerApkDownload = (sourceLabel) => {
-    toast.success(`Downloading ${APK_FILENAME}...`, {
+  useEffect(() => {
+    // Capture Chrome/Android native PWA install prompt (zero "harmful" warning)
+    const handleBeforeInstallPrompt = (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+    };
+    const handleAppInstalled = () => {
+      setIsInstalled(true);
+      setDeferredPrompt(null);
+      toast.success("AGNI BABA App installed successfully!", { position: "top-center" });
+    };
+
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+    window.addEventListener("appinstalled", handleAppInstalled);
+
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+      setIsInstalled(true);
+    }
+
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
+      window.removeEventListener("appinstalled", handleAppInstalled);
+    };
+  }, []);
+
+  const downloadApkDirect = () => {
+    toast.info("Downloading Agni-Baba.apk — tap 'Download anyway' if prompted by Android.", {
       position: "top-center",
-      autoClose: 3000,
+      autoClose: 4500,
     });
     const link = document.createElement("a");
     link.href = APK_URL;
@@ -23,10 +52,35 @@ function LandingPage() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+  };
 
+  const handleInstallClick = async (sourceLabel) => {
     if (sourceLabel === "wishlist") {
       setWishlisted(true);
     }
+
+    // 1. If already installed as app, open directly
+    if (isInstalled) {
+      navigate("/login");
+      return;
+    }
+
+    // 2. Best experience: trigger Chrome's native zero-warning Install App prompt
+    if (deferredPrompt) {
+      try {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === "accepted") {
+          setDeferredPrompt(null);
+          return;
+        }
+      } catch {
+        // fall through to modal
+      }
+    }
+
+    // 3. Fallback: show clean zero-scare install modal (Add to Home Screen / Direct APK)
+    setInstallModalOpen(true);
   };
 
   const scrollCarousel = (dir) => {
@@ -89,15 +143,15 @@ function LandingPage() {
               <button
                 type="button"
                 className={styles.installBtn}
-                onClick={() => triggerApkDownload("install")}
+                onClick={() => handleInstallClick("install")}
               >
-                Install
+                {isInstalled ? "Open App" : "Install"}
               </button>
 
               <button
                 type="button"
                 className={styles.wishlistBtn}
-                onClick={() => triggerApkDownload("wishlist")}
+                onClick={() => handleInstallClick("wishlist")}
               >
                 <FaBookmark size={14} />
                 <span>{wishlisted ? "Added to wishlist" : "Add to wishlist"}</span>
@@ -130,7 +184,7 @@ function LandingPage() {
 
             <div className={styles.carouselTrack} ref={trackRef}>
               {/* Slide 1: Home / Live Markets */}
-              <div className={styles.shotCard} onClick={() => triggerApkDownload("preview")}>
+              <div className={styles.shotCard} onClick={() => handleInstallClick("preview")}>
                 <div className={styles.shotHeader}>
                   <span>AGNI BABA</span>
                   <span>₹520</span>
@@ -160,7 +214,7 @@ function LandingPage() {
               </div>
 
               {/* Slide 2: Jodi Grid */}
-              <div className={styles.shotCard} onClick={() => triggerApkDownload("preview")}>
+              <div className={styles.shotCard} onClick={() => handleInstallClick("preview")}>
                 <div className={styles.shotHeader}>
                   <span>DESAWAR</span>
                   <span>04:18:18</span>
@@ -180,7 +234,7 @@ function LandingPage() {
               </div>
 
               {/* Slide 3: Crossing */}
-              <div className={styles.shotCard} onClick={() => triggerApkDownload("preview")}>
+              <div className={styles.shotCard} onClick={() => handleInstallClick("preview")}>
                 <div className={styles.shotHeader}>
                   <span>CROSSING</span>
                   <span>04:18:09</span>
@@ -197,7 +251,7 @@ function LandingPage() {
               </div>
 
               {/* Slide 4: Copy Paste */}
-              <div className={styles.shotCard} onClick={() => triggerApkDownload("preview")}>
+              <div className={styles.shotCard} onClick={() => handleInstallClick("preview")}>
                 <div className={styles.shotHeader}>
                   <span>COPY PASTE</span>
                   <span>04:18:15</span>
@@ -214,7 +268,7 @@ function LandingPage() {
               </div>
 
               {/* Slide 5: History */}
-              <div className={styles.shotCard} onClick={() => triggerApkDownload("preview")}>
+              <div className={styles.shotCard} onClick={() => handleInstallClick("preview")}>
                 <div className={styles.shotHeader}>
                   <span>ALL HISTORY</span>
                   <span>PASSBOOK</span>
@@ -280,6 +334,67 @@ function LandingPage() {
           </p>
         </section>
       </main>
+
+      {/* Clean Install Guide Modal (fallback when browser doesn't auto-prompt) */}
+      {installModalOpen && (
+        <div
+          className={styles.modalBackdrop}
+          onClick={() => setInstallModalOpen(false)}
+        >
+          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className={styles.modalClose}
+              onClick={() => setInstallModalOpen(false)}
+              aria-label="Close"
+            >
+              <FaTimes />
+            </button>
+
+            <div className={styles.modalHeader}>
+              <img src="/agni-baba-logo.png" alt="AGNI BABA" className={styles.modalLogo} />
+              <div>
+                <h3 className={styles.modalTitle}>Install AGNI BABA App</h3>
+                <p className={styles.modalSub}>100% Safe &amp; Official App</p>
+              </div>
+            </div>
+
+            <div className={styles.modalOptionBox}>
+              <p className={styles.modalOptionTitle}>Option 1: Instant Install (Recommended — No Warning)</p>
+              <p className={styles.modalOptionText}>
+                Tap your browser menu (<strong>⋮</strong> or <strong>Share</strong>) → tap{" "}
+                <strong>&ldquo;Install app&rdquo;</strong> or <strong>&ldquo;Add to Home screen&rdquo;</strong>.
+              </p>
+              <button
+                type="button"
+                className={styles.modalPrimaryBtn}
+                onClick={() => navigate("/login")}
+              >
+                Open App Immediately
+              </button>
+            </div>
+
+            <div className={styles.modalOptionBox}>
+              <p className={styles.modalOptionTitle}>Option 2: Direct Android APK</p>
+              <p className={styles.modalOptionText}>
+                Android shows a standard confirmation for non-Play-Store APKs. Just tap{" "}
+                <strong>&ldquo;Download anyway&rdquo;</strong> → open <strong>Agni-Baba.apk</strong> → tap{" "}
+                <strong>Install</strong>.
+              </p>
+              <button
+                type="button"
+                className={styles.modalApkBtn}
+                onClick={() => {
+                  setInstallModalOpen(false);
+                  downloadApkDirect();
+                }}
+              >
+                <FaDownload size={13} /> Download Agni-Baba.apk
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
 <link rel="stylesheet" href="<?php echo base_url(); ?>assets/css/dataTables.bootstrap4.min.css">
 <link rel="stylesheet" href="<?php echo base_url(); ?>assets/css/style123.css">
-<link rel="stylesheet" href="<?php echo base_url(); ?>assets/css/admin_modern.css?v=2">
+<link rel="stylesheet" href="<?php echo base_url(); ?>assets/css/admin_modern.css?v=3">
 
 <!-- <link rel="stylesheet" type="text/css" href="https://panel.kitchencentre.in/asset/libraries/assets/css/style.css"> -->
 <script src="https://code.jquery.com/jquery-3.6.1.js"></script>

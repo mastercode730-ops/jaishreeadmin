@@ -2703,61 +2703,68 @@ $page_data['data'] = $this->db->get();
 
         $submit = $this->input->post('submit');
         $error = "";
+        $success = "";
         if (isset($submit)) {
             $userid = $this->input->post('user');
-            $title = $this->input->post('title');
-            $Message = $this->input->post('message');
-            if($userid > 0){
-                //Single User send
-                $users = $this->Crud_model->fetch('users',array('id'=>$userid));
-                if(($users->row('fcm_token')) && $users->row('fcm_token') != ""){
-                    $ResponseSend = $this->sendNotificationByfUN(($users->row('fcm_token')),$title,$Message);
-                    echo json_encode($ResponseSend);
-                }else{
-                    $error = "Firebase Token Not Exist!";
-                }
-            }else{
-                // $users = $this->Crud_model->fetch('users', array('fcm_token !=' => ''));
-                // foreach($users->result() as $row){
-                //     if(($row->fcm_token) && $row->fcm_token != ""){
-                //         $ResponseSend = $this->sendNotificationByfUN($row->fcm_token,$title,$Message);
-                //     }else{
-                //         $error = "Some user error!";
-                //     }
-                // }
-                $this->db->select('fcm_token');
-$this->db->from('users');
-$this->db->where("fcm_token !=", ""); // Exclude empty tokens
-if($admin_data->level==1){
-    $this->db->where("aid", $admin_data->id);
-}
-$this->db->group_by('fcm_token'); // Group by fcm_token to remove duplicates
-$users = $this->db->get();
+            $title = trim((string)$this->input->post('title'));
+            $Message = trim((string)$this->input->post('message'));
 
-// $users = $query->result_array();
-                $deviceTokens = "";
-    
-                foreach ($users->result() as $row) {
-                    if (!empty($row->fcm_token)) {
-                        $deviceTokens .= $row->fcm_token;
+            if ($userid === '' || $userid === null) {
+                $error = "Please select a user or All Users.";
+            } elseif ($title === '' || $Message === '') {
+                $error = "Title and Message are both required.";
+            } elseif ((int)$userid > 0) {
+                // Single User send — targeted ONLY to that user's device token
+                $userRow = $this->Crud_model->fetch('users', array('id' => (int)$userid))->row();
+                if ($userRow && !empty(trim((string)$userRow->fcm_token))) {
+                    $resp = send_firebase_notification([$userRow->fcm_token], $title, $Message);
+                    if (!empty($resp['status'])) {
+                        $success = "Notification delivered to {$userRow->mobile}!";
+                    } else {
+                        $error = "Could not deliver to {$userRow->mobile}: " . ($resp['error'] ?: "Token expired/unregistered on device.");
+                    }
+                } else {
+                    $error = "Selected user has not enabled notifications on the app yet (No FCM Token).";
+                }
+            } else {
+                // Broadcast to All Users (scoped by agent if level == 1)
+                $this->db->select('DISTINCT(fcm_token) as fcm_token', false);
+                $this->db->from('users');
+                $this->db->where("fcm_token IS NOT NULL", null, false);
+                $this->db->where("fcm_token !=", "");
+                if ($admin_data->level == 1) {
+                    $this->db->where("aid", $admin_data->id);
+                }
+                $tokenRows = $this->db->get()->result();
+                $tokens = [];
+                foreach ($tokenRows as $tr) {
+                    $tok = trim((string)$tr->fcm_token);
+                    if ($tok !== '') {
+                        $tokens[] = $tok;
                     }
                 }
 
-                if (!empty($deviceTokens)) {
-                    $ResponseSend = $this->sendNotificationByfUN(($deviceTokens), $title,$Message);
-                    // echo json_encode($ResponseSend);
+                if (!empty($tokens)) {
+                    $resp = send_firebase_notification($tokens, $title, $Message);
+                    if ($resp['success_count'] > 0) {
+                        $success = "Broadcast sent! Delivered to {$resp['success_count']} of {$resp['total']} device(s)." .
+                            ($resp['failure_count'] > 0 ? " ({$resp['failure_count']} expired/unregistered)" : "");
+                    } else {
+                        $error = "No active devices accepted the notification ({$resp['failure_count']} expired/failed). " . ($resp['error'] ?? '');
+                    }
                 } else {
-                    $error = "No valid users found!";
+                    $error = "No users with active notification tokens found.";
                 }
             }
         }
-        if($admin_data->level==1){
-            $users = $this->Crud_model->fetch('users',array('aid'=>$admin_data->id));
-        }else{
-            $users = $this->Crud_model->fetch('users');
+        if ($admin_data->level == 1) {
+            $users = $this->db->order_by('id', 'DESC')->get_where('users', array('aid' => $admin_data->id));
+        } else {
+            $users = $this->db->order_by('id', 'DESC')->get('users');
         }
         $page_data['page_title'] = "Notification Send";
         $page_data['error'] = $error;
+        $page_data['success'] = $success;
         $page_data['users'] = $users;
         $page_data['page_name'] = "notificationsend";
         $this->load->view('templete', $page_data);

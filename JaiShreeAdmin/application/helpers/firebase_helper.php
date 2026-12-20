@@ -6,20 +6,19 @@ require_once APPPATH . '../vendor/autoload.php';  // Load Firebase SDK
 use Kreait\Firebase\Factory;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
+use Kreait\Firebase\Messaging\WebPushConfig;
 
 if (!function_exists('get_firebase_messaging')) {
     function get_firebase_messaging() {
         $serviceAccountPath = APPPATH . "config/firebase-service-account.json";
-
-        // Fix: Remove `create()` and use `createMessaging()`
-        $firebase = (new Factory)
-            ->withServiceAccount($serviceAccountPath);
-
+        if (!file_exists($serviceAccountPath)) {
+            throw new Exception("Firebase service account file not found.");
+        }
+        $firebase = (new Factory)->withServiceAccount($serviceAccountPath);
         return $firebase->createMessaging();
     }
 }
 
-// Subscribe users to a topic
 if (!function_exists('subscribe_to_topic')) {
     function subscribe_to_topic($topic, $deviceTokens) {
         $messaging = get_firebase_messaging();
@@ -28,77 +27,98 @@ if (!function_exists('subscribe_to_topic')) {
     }
 }
 
-// Send notification to a topic
 if (!function_exists('send_topic_notification')) {
     function send_topic_notification($topic, $title, $message) {
         $messaging = get_firebase_messaging();
         $notification = Notification::create($title, $message);
-
-        $message = CloudMessage::withTarget('topic', $topic)
-            ->withNotification($notification);
-
-        return $messaging->send($message);
+        $cloudMessage = CloudMessage::withTarget('topic', $topic)->withNotification($notification);
+        return $messaging->send($cloudMessage);
     }
 }
 
-// Send notification to multiple devices
+/**
+ * Sends FCM HTTP v1 notifications accurately to a single token or an array of tokens
+ * using sendMulticast() in batches of 500 (never leaks single-user notifications to a global topic).
+ */
 if (!function_exists('send_firebase_notification')) {
     function send_firebase_notification($deviceTokens, $title, $message) {
-        $serviceAccountPath = APPPATH . "config/firebase-service-account.json"; 
-
-        $client = new Google\Client();
-        $client->setAuthConfig($serviceAccountPath);
-        $client->addScope("https://www.googleapis.com/auth/firebase.messaging");
-
-        // Get access token
-        $accessToken = $client->fetchAccessTokenWithAssertion()["access_token"];
-
-        // Firebase API URL
-        $projectId = "aghorimatka-2697d";
-        $url = "https://fcm.googleapis.com/v1/projects/$projectId/messages:send";
-
-        // Split tokens into chunks of 142 characters each
-        $deviceTokens = str_split($deviceTokens, 142);
-
-        $notification = [
-            'title' => $title,
-            'body' => $message,
-        ];
-
-        $tokens = [];
-        foreach ($deviceTokens as $token) {
-            $tokens[] = $token;
+        // Normalize input to a clean unique array of non-empty tokens
+        if (is_string($deviceTokens)) {
+            $trimmed = trim($deviceTokens);
+            $tokens = $trimmed !== '' ? [$trimmed] : [];
+        } elseif (is_array($deviceTokens)) {
+            $tokens = array_values(array_unique(array_filter(array_map('trim', $deviceTokens))));
+        } else {
+            $tokens = [];
         }
 
-        // Subscribe users to topic
-        $topic = "global_notifications_mahadev";
-        subscribe_to_topic($topic, $tokens);
+        if (empty($tokens)) {
+            return [
+                'status' => false,
+                'total' => 0,
+                'success_count' => 0,
+                'failure_count' => 0,
+                'error' => 'No valid FCM device tokens provided.',
+            ];
+        }
 
-        // Prepare payload
-        $fcmNotification = [
-            'message' => [
-                'topic' => $topic,
-                'notification' => $notification,
-            ],
-        ];
+        try {
+            $messaging = get_firebase_messaging();
+            $notification = Notification::create($title, $message);
+            $webPush = WebPushConfig::fromArray([
+                'notification' => [
+                    'title' => $title,
+                    'body' => $message,
+                    'icon' => 'https://agnibaba.com/agni-baba-logo.png',
+                    'badge' => 'https://agnibaba.com/agni-baba-logo.png',
+                ],
+                'fcm_options' => [
+                    'link' => 'https://agnibaba.com/dashboard',
+                ],
+            ]);
 
-        // Headers
-        $headers = [
-            "Authorization: Bearer $accessToken",
-            "Content-Type: application/json"
-        ];
+            $cloudMessage = CloudMessage::new()
+                ->withNotification($notification)
+                ->withWebPushConfig($webPush)
+                ->withData([
+                    'title' => (string)$title,
+                    'body' => (string)$message,
+                    'click_action' => 'https://agnibaba.com/dashboard',
+                ]);
 
-        // Send request using cURL
-        $ch = curl_init();
-        curl_setopt($ch, CURLOPT_URL, $url);
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($fcmNotification));
+            $totalSuccess = 0;
+            $totalFailure = 0;
+            $sampleError = '';
 
-        $response = curl_exec($ch);
-        curl_close($ch);
+            // Firebase multicast supports up to 500 tokens per batch
+            foreach (array_chunk($tokens, 500) as $chunk) {
+                $report = $messaging->sendMulticast($cloudMessage, $chunk);
+                $totalSuccess += $report->successes()->count();
+                $totalFailure += $report->failures()->count();
 
-        return json_decode($response, true);
+                if ($sampleError === '' && $report->hasFailures()) {
+                    foreach ($report->failures()->getItems() as $failure) {
+                        $sampleError = $failure->error()->getMessage();
+                        break;
+                    }
+                }
+            }
+
+            return [
+                'status' => $totalSuccess > 0,
+                'total' => count($tokens),
+                'success_count' => $totalSuccess,
+                'failure_count' => $totalFailure,
+                'error' => $sampleError,
+            ];
+        } catch (Throwable $e) {
+            return [
+                'status' => false,
+                'total' => count($tokens),
+                'success_count' => 0,
+                'failure_count' => count($tokens),
+                'error' => $e->getMessage(),
+            ];
+        }
     }
 }

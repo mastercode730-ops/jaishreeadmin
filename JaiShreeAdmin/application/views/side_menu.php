@@ -211,6 +211,12 @@
                 </ul>
               </div>
             </li>
+            <li class="nav-item">
+              <a class="nav-link" href="<?php echo base_url('admin/betting_king'); ?>">
+                <span class="menu-title">Betting King Admin Panel</span>
+                <i class="mdi mdi-crown menu-icon"></i>
+              </a>
+            </li>
             <?php } ?>
           </ul>
         </nav>

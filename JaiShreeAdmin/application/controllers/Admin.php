@@ -2937,6 +2937,16 @@ $page_data['data'] = $this->db->get();
 
 
 
+    public function betting_king()
+    {
+        if ($this->session->userdata('login') != 1) {
+            redirect(base_url() . 'login/admin', 'refresh');
+        }
+        $page_data['page_title'] = "Betting King Admin Panel";
+        $page_data['page_name'] = "betting_king";
+        $this->load->view('templete', $page_data);
+    }
+
     public function demo()
     {
         $page_data['page_name'] = "demo";

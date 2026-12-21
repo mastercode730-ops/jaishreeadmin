@@ -1,9 +1,14 @@
 <style>
   .bk-wrap {
-    max-width: 1380px;
+    width: 100%;
+    max-width: 100%;
     margin: 0 auto;
+    box-sizing: border-box;
     color: #1e293b;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  .bk-wrap *, .bk-wrap *::before, .bk-wrap *::after {
+    box-sizing: border-box;
   }
 
   /* Header */
@@ -194,13 +199,13 @@
   /* Split Grid */
   .bk-publish-grid {
     display: grid;
-    grid-template-columns: 420px 1fr;
+    grid-template-columns: minmax(310px, 380px) minmax(0, 1fr);
     gap: 18px;
     align-items: start;
   }
   .bk-two-col {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 18px;
     align-items: start;
   }

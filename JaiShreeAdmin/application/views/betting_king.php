@@ -17,42 +17,42 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 12px;
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 14px 20px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    border-radius: 12px;
+    padding: 10px 16px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   }
   .bk-header-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
   .bk-logo-badge {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    font-size: 19px;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.22);
   }
   .bk-title {
     margin: 0;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
     color: #0f172a;
     line-height: 1.2;
   }
   .bk-subtitle {
-    font-size: 12.5px;
+    font-size: 11.5px;
     color: #64748b;
-    margin-top: 2px;
+    margin-top: 1px;
   }
   .bk-header-right {
     display: flex;
@@ -88,65 +88,65 @@
   .bk-kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 12px;
   }
   .bk-kpi {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 14px 16px;
+    border-radius: 10px;
+    padding: 10px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
   }
   .bk-kpi-label {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     color: #64748b;
     text-transform: uppercase;
     letter-spacing: 0.4px;
   }
   .bk-kpi-val {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 800;
     color: #0f172a;
-    margin-top: 2px;
+    margin-top: 1px;
   }
   .bk-kpi-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
+    font-size: 18px;
   }
 
   /* Tabs */
   .bk-tabs {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
     background: #ffffff;
-    padding: 6px;
-    border-radius: 12px;
+    padding: 5px;
+    border-radius: 10px;
     border: 1px solid #e2e8f0;
   }
   .bk-tab-btn {
     border: none;
     background: transparent;
     color: #475569;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
-    padding: 9px 16px;
-    border-radius: 8px;
+    padding: 7px 14px;
+    border-radius: 7px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
     transition: all 0.16s ease;
   }
   .bk-tab-btn:hover {
@@ -174,7 +174,7 @@
     overflow: hidden;
   }
   .bk-card-head {
-    padding: 14px 18px;
+    padding: 10px 14px;
     border-bottom: 1px solid #f1f5f9;
     display: flex;
     align-items: center;
@@ -185,48 +185,48 @@
   }
   .bk-card-title {
     margin: 0;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: #0f172a;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
   }
   .bk-card-body {
-    padding: 18px;
+    padding: 14px;
   }
 
   /* Split Grid */
   .bk-publish-grid {
     display: grid;
-    grid-template-columns: minmax(310px, 380px) minmax(0, 1fr);
-    gap: 18px;
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    gap: 14px;
     align-items: start;
   }
   .bk-two-col {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px;
+    gap: 14px;
     align-items: start;
   }
 
   /* Form Controls */
   .bk-field {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
   .bk-label {
     display: block;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     color: #334155;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .bk-input, .bk-select, .bk-textarea {
     width: 100%;
-    padding: 10px 12px;
+    padding: 8px 10px;
     border: 1.5px solid #cbd5e1;
-    border-radius: 9px;
-    font-size: 14px;
+    border-radius: 8px;
+    font-size: 13px;
     color: #0f172a;
     background: #ffffff;
     transition: border-color 0.15s, box-shadow 0.15s;
@@ -237,11 +237,11 @@
     box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
   }
   .bk-number-input {
-    font-size: 32px;
+    font-size: 26px;
     font-weight: 800;
     text-align: center;
     letter-spacing: 6px;
-    padding: 12px;
+    padding: 8px;
     color: #312e81;
     background: #f8fafc;
   }
@@ -304,29 +304,35 @@
     background: #fee2e2;
   }
 
-  /* Tables */
+  /* Tables — Compact, Internal Scroll, Sticky Headers (No Long Page Scroll) */
   .bk-table-wrap {
     overflow-x: auto;
+    overflow-y: auto;
+    max-height: calc(100vh - 335px);
+    min-height: 260px;
   }
   .bk-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13.5px;
+    font-size: 12.8px;
   }
   .bk-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
     background: #f8fafc;
     color: #475569;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    padding: 10px 12px;
+    padding: 8px 10px;
     border-bottom: 1px solid #e2e8f0;
     text-align: left;
     white-space: nowrap;
   }
   .bk-table td {
-    padding: 10px 12px;
+    padding: 7px 10px;
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
   }
@@ -726,22 +732,19 @@
 
   <!-- TAB 4: ANNOUNCEMENT & RECENT HISTORY -->
   <div id="tab-announcement" class="bk-tab-pane">
-    <div class="bk-card" style="margin-bottom:18px;">
+    <div class="bk-card" style="margin-bottom:12px;">
       <div class="bk-card-head">
         <h5 class="bk-card-title"><i class="mdi mdi-bullhorn-outline" style="color:#d97706;"></i> Linked Websites Announcement Banner</h5>
         <span id="bkAnnStatus" class="bk-cat-badge bk-cat-REST">Inactive</span>
       </div>
-      <div class="bk-card-body">
-        <div class="bk-field">
-          <label class="bk-label">Current Site-Wide Announcement Text</label>
-          <textarea id="bkAnnText" class="bk-textarea" rows="2" placeholder="Enter announcement text to show across linked websites..."></textarea>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="bk-btn-primary" onclick="bkSaveAnnouncement()">
-            <i class="mdi mdi-check"></i> Update Announcement
+      <div class="bk-card-body" style="padding:10px 14px;">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="bkAnnText" class="bk-input" style="flex:1;min-width:240px;" placeholder="Enter announcement text to show across linked websites..." />
+          <button type="button" class="bk-btn-primary" style="padding:8px 14px;font-size:13px;" onclick="bkSaveAnnouncement()">
+            <i class="mdi mdi-check"></i> Update
           </button>
-          <button type="button" class="bk-btn-danger-soft" onclick="bkClearAnnouncement()">
-            <i class="mdi mdi-close"></i> Clear Announcement
+          <button type="button" class="bk-btn-danger-soft" style="padding:8px 14px;font-size:13px;" onclick="bkClearAnnouncement()">
+            <i class="mdi mdi-close"></i> Clear
           </button>
         </div>
       </div>
@@ -750,8 +753,9 @@
     <div class="bk-card">
       <div class="bk-card-head">
         <h5 class="bk-card-title"><i class="mdi mdi-history" style="color:#4f46e5;"></i> Recent Published Results</h5>
+        <input type="text" id="bkRecentSearch" class="bk-input" style="max-width:220px;padding:6px 10px;font-size:12.5px;" placeholder="Filter by game or date..." oninput="bkRenderRecent()" />
       </div>
-      <div class="bk-table-wrap">
+      <div class="bk-table-wrap" style="max-height:calc(100vh - 395px);">
         <table class="bk-table">
           <thead>
             <tr>
@@ -1126,22 +1130,28 @@
     }
   };
 
-  function bkRenderRecent() {
+  window.bkRenderRecent = function() {
     var tbody = document.getElementById('bkRecentBody');
-    if (!state.recent.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#64748b;">No recent results found.</td></tr>';
+    var qEl = document.getElementById('bkRecentSearch');
+    var q = qEl ? (qEl.value || '').trim().toLowerCase() : '';
+    var rows = state.recent.filter(function(r) {
+      return !q || (r.game_name || '').toLowerCase().indexOf(q) !== -1 || (r.game_code || '').toLowerCase().indexOf(q) !== -1 || (r.result_date || '').indexOf(q) !== -1;
+    });
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:#64748b;">No matching results found.</td></tr>';
       return;
     }
-    tbody.innerHTML = state.recent.map(function(r) {
+    tbody.innerHTML = rows.map(function(r) {
+      var ts = r.updated_at ? String(r.updated_at).split('.')[0].replace('T', ' ') : '-';
       return '<tr>' +
-        '<td style="font-weight:600;">' + escHtml(r.result_date) + '</td>' +
-        '<td><strong>' + escHtml(r.game_name) + '</strong> <span style="color:#64748b;font-size:12px;">(' + escHtml(r.game_code) + ')</span></td>' +
+        '<td style="font-weight:600;white-space:nowrap;">' + escHtml(r.result_date) + '</td>' +
+        '<td><strong>' + escHtml(r.game_name) + '</strong> <span style="color:#64748b;font-size:11.5px;">(' + escHtml(r.game_code) + ')</span></td>' +
         '<td style="text-align:center;"><span class="bk-num-badge bk-num-done">' + escHtml(r.number) + '</span></td>' +
         '<td style="color:#475569;">' + escHtml(r.remarks || '-') + '</td>' +
-        '<td style="color:#64748b;font-size:12px;">' + escHtml(r.updated_at || '-') + '</td>' +
+        '<td style="color:#64748b;font-size:12px;white-space:nowrap;">' + escHtml(ts) + '</td>' +
       '</tr>';
     }).join('');
-  }
+  };
 
   // Initial load
   bkLoadAll();

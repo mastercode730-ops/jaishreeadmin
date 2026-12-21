@@ -1306,7 +1306,7 @@ curl_close($curl);
                     $resultthis = $game_nameResult->row('number') > 9 ? $game_nameResult->row('number') : "0".$game_nameResult->row('number');
                 }
                 
-                $game_nameResultTh = $this->db->order_by('id', 'DESC')->limit(1)->get_where('game_result', array('game_id' => $row_item->game_id,'date' => date('Y-m-d', strtotime('-1 day'))));
+                $game_nameResultTh = $this->db->order_by('id', 'DESC')->limit(1)->get_where('game_result', array('game_id' => $row_item2->game_id,'date' => date('Y-m-d', strtotime('-1 day'))));
                 
                 if($game_nameResultTh->num_rows() > 0){
                     $resultthisold = $game_nameResultTh->row('number') > 9 ? $game_nameResultTh->row('number') : "0".$game_nameResultTh->row('number');
@@ -1359,7 +1359,7 @@ curl_close($curl);
                 if($game_nameResult->num_rows() > 0){
                     $resultthis = $game_nameResult->row('number') > 9 ? $game_nameResult->row('number') : "0".$game_nameResult->row('number');
                 }
-                $game_nameResultTh = $this->db->order_by('id', 'DESC')->limit(1)->get_where('game_result', array('game_id' => $row_item->game_id,'date' => date('Y-m-d', strtotime('-1 day'))));
+                $game_nameResultTh = $this->db->order_by('id', 'DESC')->limit(1)->get_where('game_result', array('game_id' => $row_item2->game_id,'date' => date('Y-m-d', strtotime('-1 day'))));
                 if($game_nameResultTh->num_rows() > 0){
                     $resultthisold = $game_nameResultTh->row('number') > 9 ? $game_nameResultTh->row('number') : "0".$game_nameResultTh->row('number');
                 }
@@ -1409,7 +1409,8 @@ curl_close($curl);
         }
         // running game logic
         $this->db->where('game_id', $game_id); // Add the condition
-        $this->db->order_by('id', 'DESC'); // Order by ID in descending order
+        $this->db->order_by('date', 'DESC'); // Order chronologically by actual game result date
+        $this->db->order_by('id', 'DESC');
         $get_data2 = $this->db->get('game_result'); // Fetch the data
         $GAMECHART = [];
         $get_data = $this->db->get_where('game', array('id' => $game_id));
@@ -2260,7 +2261,10 @@ $data_details[] = array(
             return $result;
         }
 
-        $data_get = $this->db->get_where('create_game', array('start_date' => $date));
+        $data_get = $this->db->get_where('create_game', array('result_date' => $date));
+        if ($data_get->num_rows() == 0) {
+            $data_get = $this->db->get_where('create_game', array('start_date' => $date));
+        }
 
         if (!$data_get->num_rows() > 0) {
             $result = array('status' => 0, 'msg' => 'Sorry...!!! Data not found');

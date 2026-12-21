@@ -2075,8 +2075,9 @@ $page_data['data'] = $this->db->get();
                 $GameNameRes = $gameName_verify->row();
                 $gameName = $GameNameRes->game_name;
                 if(!$TESTING){
+                $result_save_date = !empty($game_table->result_date) ? $game_table->result_date : (!empty($game_table->start_date) ? $game_table->start_date : date("Y-m-d"));
                 $this->Crud_model->update("create_game", "id", $game_id, array("status" => 1));
-                $this->Crud_model->insert("game_result", array("game_id" => $game_idd,"create_game_id" => $game_id, "number" => $number, "grand_total" => $grand_total, "date" => date("Y-m-d"), "time" => date("H:i:s")));
+                $this->Crud_model->insert("game_result", array("game_id" => $game_idd,"create_game_id" => $game_id, "number" => $number, "grand_total" => $grand_total, "date" => $result_save_date, "time" => date("H:i:s")));
                 }
 
                 $game_bet = $this->Crud_model->fetch('game_bet', array('game_id' => $game_id,'cancel_at'=>null));
@@ -2237,12 +2238,14 @@ $page_data['data'] = $this->db->get();
                     $this->Crud_model->deleteCustom("transaction_history","create_game_id", $game_id);
                 } else {
                     // Insert a new record
+                    $result_save_date = !empty($game_table->result_date) ? $game_table->result_date : (!empty($game_table->start_date) ? $game_table->start_date : date("Y-m-d"));
+                    $grand_total_val = $this->input->post("grand_total") ?: 0;
                     $this->Crud_model->insert("game_result", array(
                         "game_id" => $game_idd,
                         "create_game_id" => $game_id,
                         "number" => $number,
-                        "grand_total" => $grand_total,
-                        "date" => date("Y-m-d"),
+                        "grand_total" => $grand_total_val,
+                        "date" => $result_save_date,
                         "time" => date("H:i:s")
                     ));
                 }

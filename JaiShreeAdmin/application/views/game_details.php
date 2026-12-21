@@ -318,8 +318,8 @@ if(isset($_GET['less']) && $_GET['less'] != ""){
             <div class="card-body">
                 <form id="" method="post" class="was-validated">
                     <div class="form-group fontuser">
-                        <label class="lab">Result Number <span class="star">★</span></label>
-                        <input type="date" name="dates" class="form-control" style="padding-left: 40px;" required>
+                        <label class="lab">Result Date <span class="star">★</span></label>
+                        <input type="date" name="dates" value="<?= $get_game->row('result_date') ?>" class="form-control" style="padding-left: 40px;" required>
                         <div class="invalid-feedback">
                             Please Select Result Date.
                         </div>

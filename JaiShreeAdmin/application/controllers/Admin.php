@@ -2947,6 +2947,118 @@ $page_data['data'] = $this->db->get();
         $this->load->view('templete', $page_data);
     }
 
+    public function bk_api($action = '')
+    {
+        header('Content-Type: application/json; charset=utf-8');
+        if ($this->session->userdata('login') != 1) {
+            http_response_code(401);
+            echo json_encode(array('success' => false, 'error' => 'Unauthorized'));
+            return;
+        }
+
+        $this->load->library('betting_king_db');
+        $raw = file_get_contents('php://input');
+        $json = json_decode($raw, true);
+        $input = is_array($json) ? $json : $this->input->post(NULL, true);
+        if (!is_array($input)) {
+            $input = array();
+        }
+
+        try {
+            switch ($action) {
+                case 'board':
+                    $date = $this->input->get('date', true);
+                    $board = $this->betting_king_db->getTodayBoard($date);
+                    $games = $this->betting_king_db->getAllGames();
+                    $announcement = $this->betting_king_db->getAnnouncement();
+                    $recent = $this->betting_king_db->getRecentResults(30);
+                    $settings = $this->betting_king_db->getAllSettings();
+                    echo json_encode(array(
+                        'success' => true,
+                        'today_date' => $board['today_date'],
+                        'yesterday_date' => $board['yesterday_date'],
+                        'board' => $board['data'],
+                        'games' => $games,
+                        'announcement' => $announcement,
+                        'recent' => $recent,
+                        'broadcast_status' => array(
+                            'telegram' => (($settings['notify_telegram'] ?? '0') === '1'),
+                            'whatsapp' => (($settings['notify_whatsapp'] ?? '0') === '1'),
+                            'send_to' => $settings['notify_send_to'] ?? 'both',
+                        ),
+                    ));
+                    break;
+
+                case 'publish':
+                    $res = $this->betting_king_db->publishResult(
+                        $input['game_code'] ?? '',
+                        $input['date'] ?? date('Y-m-d'),
+                        $input['number'] ?? '',
+                        $input['remarks'] ?? '',
+                        $input['draw_time'] ?? ''
+                    );
+                    echo json_encode(array(
+                        'success' => true,
+                        'message' => "Result {$res['number']} published for {$res['game_name']}!",
+                        'result' => $res,
+                    ));
+                    break;
+
+                case 'save_game':
+                    $this->betting_king_db->saveGame($input);
+                    echo json_encode(array('success' => true, 'message' => 'Game saved successfully!'));
+                    break;
+
+                case 'toggle_game':
+                    $this->betting_king_db->toggleGameActive(
+                        $input['game_code'] ?? '',
+                        !empty($input['is_active'])
+                    );
+                    echo json_encode(array('success' => true, 'message' => 'Game status updated!'));
+                    break;
+
+                case 'settings_get':
+                    echo json_encode(array(
+                        'success' => true,
+                        'settings' => $this->betting_king_db->getAllSettings(),
+                    ));
+                    break;
+
+                case 'settings_save':
+                    $this->betting_king_db->saveBroadcastSettings($input);
+                    echo json_encode(array('success' => true, 'message' => 'Broadcast settings saved!'));
+                    break;
+
+                case 'test_telegram':
+                    $res = $this->betting_king_db->sendTelegramMessage("✅ <b>Test — Betting King Admin</b>\n\nTelegram broadcast is working!");
+                    echo json_encode($res);
+                    break;
+
+                case 'test_whatsapp':
+                    $res = $this->betting_king_db->sendWhatsAppMessage("✅ Test — Betting King Admin\n\nWhatsApp broadcast is working!");
+                    echo json_encode($res);
+                    break;
+
+                case 'announcement_save':
+                    $this->betting_king_db->saveAnnouncement($input['text'] ?? '');
+                    echo json_encode(array('success' => true, 'message' => 'Announcement updated on linked websites!'));
+                    break;
+
+                case 'announcement_clear':
+                    $this->betting_king_db->clearAnnouncement();
+                    echo json_encode(array('success' => true, 'message' => 'Announcement cleared!'));
+                    break;
+
+                default:
+                    http_response_code(404);
+                    echo json_encode(array('success' => false, 'error' => 'Unknown action'));
+            }
+        } catch (Exception $e) {
+            http_response_code(500);
+            echo json_encode(array('success' => false, 'error' => $e->getMessage()));
+        }
+    }
+
     public function demo()
     {
         $page_data['page_name'] = "demo";

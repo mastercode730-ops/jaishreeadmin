@@ -159,13 +159,13 @@
             <li class="nav-item">
               <a class="nav-link" href="<?php echo base_url('admin/banner_image'); ?>">
                 <span class="menu-title">Banner Images</span>
-                <i class="mdi fa-address-card menu-icon"></i>
+                <i class="mdi mdi-image-multiple menu-icon"></i>
               </a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="<?php echo base_url('admin/heading_text'); ?>">
                 <span class="menu-title">Notice Text</span>
-                <i class="mdi fa-address-card menu-icon"></i>
+                <i class="mdi mdi-bullhorn-outline menu-icon"></i>
               </a>
             </li>
             <li class="nav-item">

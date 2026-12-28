@@ -2026,6 +2026,13 @@ $page_data['data'] = $this->db->get();
             if ($number <= 100) {
                 $create_game_table = $this->Crud_model->fetch('create_game', array('id' => $game_id));
                 $game_table = $create_game_table->row();
+                $posted_result_date = trim((string)$this->input->post("result_date"));
+                if (!empty($posted_result_date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $posted_result_date)) {
+                    $result_save_date = $posted_result_date;
+                } else {
+                    $result_save_date = !empty($game_table->result_date) ? $game_table->result_date : (!empty($game_table->start_date) ? $game_table->start_date : date("Y-m-d"));
+                }
+
                 if ($game_checkbox && !$TESTING) {
                     // Preserve overnight day offsets (e.g. DISHWAR ending next day) while anchoring to current date
                     $orig_start = new DateTime($game_table->start_date);
@@ -2050,40 +2057,45 @@ $page_data['data'] = $this->db->get();
                     $month_end_date = (clone $current_date)->modify('last day of this month');
                     $days_to_add = ($current_date->diff($month_end_date)->days === 1) ? 2 : 1;
 
-                    // If previous session date is older than today, anchor new session to today (or +1 day if already passed)
-                    if ($game_table->start_date < $today_str) {
+                    // If announcing a missed previous-day result, next game should be today (not skipping into tomorrow)
+                    if ($result_save_date < $today_str) {
+                        $new_start_date = $today_str;
+                    } elseif ($game_table->start_date < $today_str) {
                         $new_start_date = $today_str;
                     } else {
                         $new_start_date = date_add_days($game_table->start_date, $days_to_add);
                     }
 
-                    $insert_data = array(
+                    // Avoid duplicating an active game for the same game_id & start_date
+                    $already_open = $this->db->get_where('create_game', array(
                         'game_id' => $game_table->game_id,
                         'start_date' => $new_start_date,
-                        'start_time' => $game_table->start_time,
-                        'end_date' => date_add_days($new_start_date, $end_offset),
-                        'end_time' => $game_table->end_time,
-                        'result_date' => date_add_days($new_start_date, $result_offset),
-                        'result_time' => $game_table->result_time,
-                        'res_date' => date_add_days($new_start_date, $res_offset),
-                        'res_time' => $game_table->res_time,
-                        'date' => date("Y-m-d"),
-                        'time' => date("H:i:s")
-                    );
+                        'status' => 0
+                    ))->num_rows();
 
-                    $this->db->insert('create_game', $insert_data);
+                    if ($already_open == 0) {
+                        $insert_data = array(
+                            'game_id' => $game_table->game_id,
+                            'start_date' => $new_start_date,
+                            'start_time' => $game_table->start_time,
+                            'end_date' => date_add_days($new_start_date, $end_offset),
+                            'end_time' => $game_table->end_time,
+                            'result_date' => date_add_days($new_start_date, $result_offset),
+                            'result_time' => $game_table->result_time,
+                            'res_date' => date_add_days($new_start_date, $res_offset),
+                            'res_time' => $game_table->res_time,
+                            'date' => date("Y-m-d"),
+                            'time' => date("H:i:s")
+                        );
+
+                        $this->db->insert('create_game', $insert_data);
+                    }
                 }
                 $game_idd = $game_table->game_id;
                 $gameName_verify = $this->Crud_model->fetch('game', array('id' => $game_idd));
                 $GameNameRes = $gameName_verify->row();
                 $gameName = $GameNameRes->game_name;
                 if(!$TESTING){
-                $posted_result_date = trim((string)$this->input->post("result_date"));
-                if (!empty($posted_result_date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $posted_result_date)) {
-                    $result_save_date = $posted_result_date;
-                } else {
-                    $result_save_date = !empty($game_table->result_date) ? $game_table->result_date : (!empty($game_table->start_date) ? $game_table->start_date : date("Y-m-d"));
-                }
                 $this->Crud_model->update("create_game", "id", $game_id, array("status" => 1, "result_date" => $result_save_date));
                 $this->Crud_model->insert("game_result", array("game_id" => $game_idd,"create_game_id" => $game_id, "number" => $number, "grand_total" => $grand_total, "date" => $result_save_date, "time" => date("H:i:s")));
                 }
@@ -2952,6 +2964,87 @@ $page_data['data'] = $this->db->get();
     // }
 
 
+
+    public function add_missed_result()
+    {
+        if ($this->session->userdata('login') != 1) {
+            redirect(base_url() . 'login/admin', 'refresh');
+        }
+        $admin_data = $this->Crud_model->fetch('admin_login', array('id' => $this->session->userdata('id')))->row();
+        if (!$admin_data || $admin_data->level != 0) {
+            redirect(base_url('admin/result_game'), 'refresh');
+        }
+
+        $game_id = (int)$this->input->post('game_id');
+        $result_date = trim((string)$this->input->post('result_date'));
+        $number = trim((string)$this->input->post('number'));
+
+        if ($game_id > 0 && preg_match('/^\d{4}-\d{2}-\d{2}$/', $result_date) && is_numeric($number) && (int)$number >= 0 && (int)$number <= 99) {
+            $num_int = (int)$number;
+
+            // Check if a result already exists for this game & date
+            $existing_res = $this->db->get_where('game_result', array('game_id' => $game_id, 'date' => $result_date))->row();
+            if ($existing_res) {
+                $this->db->where('id', $existing_res->id)->update('game_result', array(
+                    'number' => $num_int,
+                    'time' => date('H:i:s')
+                ));
+                if (!empty($existing_res->create_game_id)) {
+                    $this->db->where('id', $existing_res->create_game_id)->update('create_game', array(
+                        'status' => 1,
+                        'result_date' => $result_date
+                    ));
+                }
+            } else {
+                // Check if an undeclared create_game exists for that date
+                $existing_cg = $this->db->where('game_id', $game_id)
+                    ->group_start()
+                        ->where('result_date', $result_date)
+                        ->or_where('start_date', $result_date)
+                    ->group_end()
+                    ->order_by('id', 'DESC')
+                    ->get('create_game')->row();
+
+                if ($existing_cg) {
+                    $cg_id = $existing_cg->id;
+                    $this->db->where('id', $cg_id)->update('create_game', array(
+                        'status' => 1,
+                        'result_date' => $result_date
+                    ));
+                } else {
+                    // Use latest template times for this game so End Game table stays accurate
+                    $tpl = $this->db->where('game_id', $game_id)->order_by('id', 'DESC')->limit(1)->get('create_game')->row();
+                    $this->db->insert('create_game', array(
+                        'game_id' => $game_id,
+                        'start_date' => $result_date,
+                        'start_time' => $tpl ? $tpl->start_time : '09:00:00',
+                        'end_date' => $result_date,
+                        'end_time' => $tpl ? $tpl->end_time : '21:00:00',
+                        'result_date' => $result_date,
+                        'result_time' => $tpl ? $tpl->result_time : '21:30:00',
+                        'res_date' => $result_date,
+                        'res_time' => $tpl ? $tpl->res_time : '21:30:00',
+                        'date' => date('Y-m-d'),
+                        'time' => date('H:i:s'),
+                        'status' => 1
+                    ));
+                    $cg_id = $this->db->insert_id();
+                }
+
+                $this->db->insert('game_result', array(
+                    'game_id' => $game_id,
+                    'create_game_id' => $cg_id,
+                    'number' => $num_int,
+                    'grand_total' => 0,
+                    'date' => $result_date,
+                    'time' => date('H:i:s')
+                ));
+            }
+            $this->session->set_flashdata('bk_flash', 'Missed result published successfully for ' . $result_date . '!');
+        }
+
+        redirect(base_url('admin/result_game'), 'refresh');
+    }
 
     public function betting_king()
     {

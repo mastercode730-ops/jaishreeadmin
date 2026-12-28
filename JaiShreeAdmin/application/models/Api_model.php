@@ -1306,7 +1306,7 @@ curl_close($curl);
                     $resultthis = $game_nameResult->row('number') > 9 ? $game_nameResult->row('number') : "0".$game_nameResult->row('number');
                 }
                 
-                $game_nameResultTh = $this->db->order_by('id', 'DESC')->limit(1)->get_where('game_result', array('game_id' => $row_item2->game_id,'date' => date('Y-m-d', strtotime('-1 day'))));
+                $game_nameResultTh = $this->db->order_by('id', 'DESC')->limit(1)->get_where('game_result', array('game_id' => $row_item->game_id,'date' => date('Y-m-d', strtotime('-1 day'))));
                 
                 if($game_nameResultTh->num_rows() > 0){
                     $resultthisold = $game_nameResultTh->row('number') > 9 ? $game_nameResultTh->row('number') : "0".$game_nameResultTh->row('number');

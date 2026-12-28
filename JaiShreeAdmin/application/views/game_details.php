@@ -1,8 +1,8 @@
 <style>
-    .table td, .table th {
-            padding: 0 !important;
-    width: 60px;
-    height: 60px;
+    .scroll .table td, .scroll .table th {
+        padding: 4px !important;
+        min-width: 56px;
+        height: 56px;
     }
     p {
         margin-bottom: 0;
@@ -238,50 +238,42 @@ if(isset($_GET['less']) && $_GET['less'] != ""){
 <div class="modal fade" id="AnnounceResultModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <div class="modal-header" style="background:#0f172a;color:#fff;border-radius:14px 14px 0 0;">
+                <h5 class="modal-title" style="font-weight:700;">Announce Result</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <h5 class="text-center pt-4">Announce Result</h5>
-            <div class="card-body">
+            <div class="modal-body">
                 <form id="games_form" method="post" class="was-validated">
-                    <div class="form-group fontuser">
-                        <label class="lab">Result Number <span class="star">★</span></label>
-                        <input type="number" name="number" class="form-control" style="padding-left: 40px;" required>
-                        <div class="invalid-feedback">
-                            Please enter result number.
-                        </div>
-                        <i class="fa fa-gamepad fa-lg" style="left: -8px; top: 58px;"></i>
+                    <div class="form-group">
+                        <label class="lab">Result Number (00 - 99) <span class="star">*</span></label>
+                        <input type="number" name="number" min="0" max="99" placeholder="Enter 2-digit number" class="form-control" required>
+                        <div class="invalid-feedback">Please enter result number.</div>
                     </div>
                     <?php
                         $default_announce_date = !empty($get_game->row('result_date'))
                             ? $get_game->row('result_date')
                             : (!empty($get_game->row('start_date')) ? $get_game->row('start_date') : date('Y-m-d'));
                     ?>
-                    <div class="form-group fontuser">
-                        <label class="lab">Result Date <span class="star">★</span></label>
-                        <input type="date" name="result_date" value="<?= $default_announce_date ?>" class="form-control" style="padding-left: 40px;" required>
+                    <div class="form-group">
+                        <label class="lab">Result Date <span class="star">*</span></label>
+                        <input type="date" name="result_date" value="<?= $default_announce_date ?>" class="form-control" required>
                         <small class="form-text text-muted">Select previous date if announcing a missed day's result.</small>
-                        <div class="invalid-feedback">
-                            Please select result date.
-                        </div>
-                        <i class="fa fa-calendar fa-lg" style="left: -8px; top: 58px;"></i>
-                    </div>
-                    <div class="form-group fontuser">
-                        <label class="lab">Grand Total <span class="star">★</span></label>
-                        <input type="hidden" name="grand_total" value="<?= $final_grand_total ?>">
-                        <input type="number" value="<?= $final_grand_total ?>" disabled class="form-control" style="padding-left: 40px;" required>
-                        <i class="fa fa-gamepad fa-lg" style="left: -8px; top: 58px;"></i>
-                    </div>
-                    <div class="form-check">
-                        <input type="checkbox" name="game_checkbox" id="game_checkbox" class="form-check-input" checked>
-                        <label class="form-check-label" for="game_checkbox" style="margin: 0;">You are replicate this game</label>
+                        <div class="invalid-feedback">Please select result date.</div>
                     </div>
                     <div class="form-group">
-                        <div class="col-sm-12 d-flex justify-content-end">
-                            <button class="btn btn-success" name="submit" type="submit">Submit</button>
-                        </div>
+                        <label class="lab">Grand Total</label>
+                        <input type="hidden" name="grand_total" value="<?= $final_grand_total ?>">
+                        <input type="number" value="<?= $final_grand_total ?>" disabled class="form-control">
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="game_checkbox" id="game_checkbox" class="form-check-input" checked>
+                        <label class="form-check-label" for="game_checkbox" style="margin: 0;">Replicate this game for next session</label>
+                    </div>
+                    <div class="d-flex justify-content-end" style="gap:8px;">
+                        <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-success" name="submit" type="submit">Publish Result</button>
                     </div>
                 </form>
             </div>
@@ -293,39 +285,32 @@ if(isset($_GET['less']) && $_GET['less'] != ""){
 <div class="modal fade" id="AnnounceResultModalUPDATE" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <div class="modal-header" style="background:#0f172a;color:#fff;border-radius:14px 14px 0 0;">
+                <h5 class="modal-title" style="font-weight:700;">Update Declared Result</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <h5 class="text-center pt-4">Announce Update Result</h5>
-            <div class="card-body">
+            <div class="modal-body">
                 <form id="" method="post" class="was-validated">
-                    <div class="form-group fontuser">
-                        <label class="lab">Result Number <span class="star">★</span></label>
-                        <input type="number" name="number" value="<?= $game_result->row('number') ?>" class="form-control" style="padding-left: 40px;" required>
-                        <div class="invalid-feedback">
-                            Please enter result number.
-                        </div>
-                        <i class="fa fa-gamepad fa-lg" style="left: -8px; top: 58px;"></i>
+                    <div class="form-group">
+                        <label class="lab">Result Number (00 - 99) <span class="star">*</span></label>
+                        <input type="number" name="number" min="0" max="99" value="<?= $game_result->row('number') ?>" class="form-control" required>
+                        <div class="invalid-feedback">Please enter result number.</div>
                     </div>
                     <?php
                         $existing_res_date = !empty($game_result->row('date'))
                             ? $game_result->row('date')
                             : (!empty($get_game->row('result_date')) ? $get_game->row('result_date') : date('Y-m-d'));
                     ?>
-                    <div class="form-group fontuser">
-                        <label class="lab">Result Date <span class="star">★</span></label>
-                        <input type="date" name="result_date" value="<?= $existing_res_date ?>" class="form-control" style="padding-left: 40px;" required>
-                        <div class="invalid-feedback">
-                            Please select result date.
-                        </div>
-                        <i class="fa fa-calendar fa-lg" style="left: -8px; top: 58px;"></i>
-                    </div>
                     <div class="form-group">
-                        <div class="col-sm-12 d-flex justify-content-end">
-                            <button class="btn btn-success" name="submitUPdate" type="submit">Submit</button>
-                        </div>
+                        <label class="lab">Result Date <span class="star">*</span></label>
+                        <input type="date" name="result_date" value="<?= $existing_res_date ?>" class="form-control" required>
+                        <div class="invalid-feedback">Please select result date.</div>
+                    </div>
+                    <div class="d-flex justify-content-end" style="gap:8px;">
+                        <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-success" name="submitUPdate" type="submit">Update Result</button>
                     </div>
                 </form>
             </div>
@@ -336,26 +321,22 @@ if(isset($_GET['less']) && $_GET['less'] != ""){
 <div class="modal fade" id="AResultModalResultDateUPDATE" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <div class="modal-header" style="background:#0f172a;color:#fff;border-radius:14px 14px 0 0;">
+                <h5 class="modal-title" style="font-weight:700;">Update Result Date</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <h5 class="text-center pt-4">Announce Update Result</h5>
-            <div class="card-body">
+            <div class="modal-body">
                 <form id="" method="post" class="was-validated">
-                    <div class="form-group fontuser">
-                        <label class="lab">Result Date <span class="star">★</span></label>
-                        <input type="date" name="dates" value="<?= $get_game->row('result_date') ?>" class="form-control" style="padding-left: 40px;" required>
-                        <div class="invalid-feedback">
-                            Please Select Result Date.
-                        </div>
-                        <i class="fa fa-gamepad fa-lg" style="left: -8px; top: 58px;"></i>
-                    </div>
                     <div class="form-group">
-                        <div class="col-sm-12 d-flex justify-content-end">
-                            <button class="btn btn-success" name="submitUPdateResultDate" type="submit">Submit</button>
-                        </div>
+                        <label class="lab">Result Date <span class="star">*</span></label>
+                        <input type="date" name="dates" value="<?= $existing_res_date ?>" class="form-control" required>
+                        <div class="invalid-feedback">Please select result date.</div>
+                    </div>
+                    <div class="d-flex justify-content-end" style="gap:8px;">
+                        <button type="button" class="btn btn-light" data-dismiss="modal">Cancel</button>
+                        <button class="btn btn-success" name="submitUPdateResultDate" type="submit">Update Date</button>
                     </div>
                 </form>
             </div>

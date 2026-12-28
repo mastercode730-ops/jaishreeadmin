@@ -1359,12 +1359,12 @@ $users_data = $query;
             redirect(base_url('admin/today_game'), 'refresh');
         }
 
-        // $page_data['data'] = $this->Crud_model->fetch('create_game', array('status' => 0, 'end_date <=' => date('Y-m-d')), 'DESC');
-                $this->db->where('status', 0); // Running games only
-$this->db->where('start_date <=', date('Y-m-d')); // Start date is today or earlier
-$this->db->where('end_date >=', date('Y-m-d'));
+        // Show all pending (undeclared) games including missed previous-day games so admin can announce them next day
+        $this->db->where('status', 0);
+        $this->db->where('start_date <=', date('Y-m-d'));
+        $this->db->order_by('id', 'DESC');
 
-$page_data['data'] = $this->db->get('create_game');
+        $page_data['data'] = $this->db->get('create_game');
         $page_data['page_title'] = "Pending Game";
         $page_data['page_name'] = "pending_game";
         $this->load->view('templete', $page_data);
@@ -2008,8 +2008,11 @@ $page_data['data'] = $this->db->get();
         $submitUPdateResultDate = $this->input->post("submitUPdateResultDate");
         if (isset($submitUPdateResultDate)) {
             if($admin_data->level == 0){
-                $date = $this->input->post("dates");
-                $this->db->set('date', "'".$date."'", FALSE)->where('create_game_id', $game_id)->update('game_result');
+                $date = trim((string)$this->input->post("dates"));
+                if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $date)) {
+                    $this->db->where('create_game_id', $game_id)->update('game_result', array('date' => $date));
+                    $this->db->where('id', $game_id)->update('create_game', array('result_date' => $date));
+                }
             }else{
                 echo "<script>alert('You are not Authorised')</script>";
             }
@@ -2075,8 +2078,13 @@ $page_data['data'] = $this->db->get();
                 $GameNameRes = $gameName_verify->row();
                 $gameName = $GameNameRes->game_name;
                 if(!$TESTING){
-                $result_save_date = !empty($game_table->result_date) ? $game_table->result_date : (!empty($game_table->start_date) ? $game_table->start_date : date("Y-m-d"));
-                $this->Crud_model->update("create_game", "id", $game_id, array("status" => 1));
+                $posted_result_date = trim((string)$this->input->post("result_date"));
+                if (!empty($posted_result_date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $posted_result_date)) {
+                    $result_save_date = $posted_result_date;
+                } else {
+                    $result_save_date = !empty($game_table->result_date) ? $game_table->result_date : (!empty($game_table->start_date) ? $game_table->start_date : date("Y-m-d"));
+                }
+                $this->Crud_model->update("create_game", "id", $game_id, array("status" => 1, "result_date" => $result_save_date));
                 $this->Crud_model->insert("game_result", array("game_id" => $game_idd,"create_game_id" => $game_id, "number" => $number, "grand_total" => $grand_total, "date" => $result_save_date, "time" => date("H:i:s")));
                 }
 
@@ -2218,13 +2226,17 @@ $page_data['data'] = $this->db->get();
                 $gameName = $GameNameRes->game_name;
                 
                 $existing_record = $this->Crud_model->fetch("game_result", array("create_game_id" => $game_id));
+                $posted_result_date = trim((string)$this->input->post("result_date"));
+                $has_valid_posted_date = (!empty($posted_result_date) && preg_match('/^\d{4}-\d{2}-\d{2}$/', $posted_result_date));
 
                 if ($existing_record->num_rows()>0) {
                     // Update the existing record
-                    $this->db->set('number', $number, FALSE)
-                                 ->where('create_game_id', $game_id)
-                                 ->update('game_result');
-                    // $this->Crud_model->update("game_result", array("create_game_id" => $game_id), array("number" => $number));
+                    $update_gr = array('number' => $number);
+                    if ($has_valid_posted_date) {
+                        $update_gr['date'] = $posted_result_date;
+                        $this->db->where('id', $game_id)->update('create_game', array('result_date' => $posted_result_date));
+                    }
+                    $this->db->where('create_game_id', $game_id)->update('game_result', $update_gr);
                     // Fetch all transactions related to the game_id
                     $all_transactions = $this->Crud_model->fetch("transaction_history", array("create_game_id" => $game_id));
                     
@@ -2238,8 +2250,9 @@ $page_data['data'] = $this->db->get();
                     $this->Crud_model->deleteCustom("transaction_history","create_game_id", $game_id);
                 } else {
                     // Insert a new record
-                    $result_save_date = !empty($game_table->result_date) ? $game_table->result_date : (!empty($game_table->start_date) ? $game_table->start_date : date("Y-m-d"));
+                    $result_save_date = $has_valid_posted_date ? $posted_result_date : (!empty($game_table->result_date) ? $game_table->result_date : (!empty($game_table->start_date) ? $game_table->start_date : date("Y-m-d")));
                     $grand_total_val = $this->input->post("grand_total") ?: 0;
+                    $this->Crud_model->update("create_game", "id", $game_id, array("result_date" => $result_save_date));
                     $this->Crud_model->insert("game_result", array(
                         "game_id" => $game_idd,
                         "create_game_id" => $game_id,

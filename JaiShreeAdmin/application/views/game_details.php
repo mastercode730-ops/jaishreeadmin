@@ -254,6 +254,20 @@ if(isset($_GET['less']) && $_GET['less'] != ""){
                         </div>
                         <i class="fa fa-gamepad fa-lg" style="left: -8px; top: 58px;"></i>
                     </div>
+                    <?php
+                        $default_announce_date = !empty($get_game->row('result_date'))
+                            ? $get_game->row('result_date')
+                            : (!empty($get_game->row('start_date')) ? $get_game->row('start_date') : date('Y-m-d'));
+                    ?>
+                    <div class="form-group fontuser">
+                        <label class="lab">Result Date <span class="star">★</span></label>
+                        <input type="date" name="result_date" value="<?= $default_announce_date ?>" class="form-control" style="padding-left: 40px;" required>
+                        <small class="form-text text-muted">Select previous date if announcing a missed day's result.</small>
+                        <div class="invalid-feedback">
+                            Please select result date.
+                        </div>
+                        <i class="fa fa-calendar fa-lg" style="left: -8px; top: 58px;"></i>
+                    </div>
                     <div class="form-group fontuser">
                         <label class="lab">Grand Total <span class="star">★</span></label>
                         <input type="hidden" name="grand_total" value="<?= $final_grand_total ?>">
@@ -289,11 +303,24 @@ if(isset($_GET['less']) && $_GET['less'] != ""){
                 <form id="" method="post" class="was-validated">
                     <div class="form-group fontuser">
                         <label class="lab">Result Number <span class="star">★</span></label>
-                        <input type="number" name="number" class="form-control" style="padding-left: 40px;" required>
+                        <input type="number" name="number" value="<?= $game_result->row('number') ?>" class="form-control" style="padding-left: 40px;" required>
                         <div class="invalid-feedback">
                             Please enter result number.
                         </div>
                         <i class="fa fa-gamepad fa-lg" style="left: -8px; top: 58px;"></i>
+                    </div>
+                    <?php
+                        $existing_res_date = !empty($game_result->row('date'))
+                            ? $game_result->row('date')
+                            : (!empty($get_game->row('result_date')) ? $get_game->row('result_date') : date('Y-m-d'));
+                    ?>
+                    <div class="form-group fontuser">
+                        <label class="lab">Result Date <span class="star">★</span></label>
+                        <input type="date" name="result_date" value="<?= $existing_res_date ?>" class="form-control" style="padding-left: 40px;" required>
+                        <div class="invalid-feedback">
+                            Please select result date.
+                        </div>
+                        <i class="fa fa-calendar fa-lg" style="left: -8px; top: 58px;"></i>
                     </div>
                     <div class="form-group">
                         <div class="col-sm-12 d-flex justify-content-end">
